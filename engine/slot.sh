@@ -1,0 +1,53 @@
+#!/bin/bash
+# Prepare today's content for one slot: morning (image post), noon (carousel), evening (Input-folder video, else text reel).
+# Prints KIND=, FILES= (repo paths), URLS= (public raw URLs, space separated), CAPTION_FILE=, MARK= (line to append to posted.txt after publishing).
+set -e
+SLOT=$1
+cd "$(dirname "$0")/.."
+fc-list | grep -q Manjari || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fonts-smc libraqm0 >/dev/null)
+touch posted.txt today.txt
+D=$(TZ=Asia/Kolkata date +%F)
+RAW=https://raw.githubusercontent.com/achadisala/Achadisala-Reels/main
+mkdir -p reels posts
+# Topic of the day: reuse today's if already chosen, else next topic not yet used.
+TOPIC=$(awk -v d="$D" '$1==d{print $2}' today.txt | tail -1)
+if [ -z "$TOPIC" ]; then
+  TOPIC=$(for f in queue/*.json; do b=$(basename $f .json); grep -q " $b\$" today.txt || { echo $b; break; }; done)
+  [ -z "$TOPIC" ] && { echo "QUEUE_EMPTY"; exit 0; }
+  echo "$D $TOPIC" >> today.txt
+fi
+caption() { python3 - "$TOPIC" <<'PY'
+import json,sys
+t=json.load(open(f'queue/{sys.argv[1]}.json',encoding='utf-8'))
+print(t['caption']+"\n\n🎁 Follow ചെയ്താൽ 5% OFF\n📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം\n\n#achadisala #parippally #kollam #kerala #malayalam #printing "+t['tags'])
+PY
+}
+case $SLOT in
+morning)
+  OUT=posts/${D}_${TOPIC}_post.jpg
+  python3 engine/posts.py post queue/$TOPIC.json $OUT; caption > posts/${D}_${TOPIC}_post.caption.txt
+  echo "KIND=image"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=posts/${D}_${TOPIC}_post.caption.txt"; echo "MARK=post:$D:$TOPIC";;
+noon)
+  DIR=posts/${D}_${TOPIC}_carousel
+  python3 engine/posts.py carousel queue/$TOPIC.json $DIR; caption > $DIR/caption.txt
+  U=""; for i in 1 2 3 4 5; do U="$U $RAW/$DIR/slide$i.jpg"; done
+  echo "KIND=carousel"; echo "FILES=$DIR"; echo "URLS=${U# }"; echo "CAPTION_FILE=$DIR/caption.txt"; echo "MARK=carousel:$D:$TOPIC";;
+evening)
+  IN=/mnt/project-files/Input
+  VID=""
+  if [ -d "$IN" ]; then
+    while IFS= read -r f; do n=$(basename "$f"); grep -qxF "video:$n" posted.txt || { VID="$f"; break; }; done < <(find "$IN" -maxdepth 2 -type f \( -iname '*.mp4' -o -iname '*.mov' \) -printf '%T@ %p\n' 2>/dev/null | sort -n | cut -d' ' -f2-)
+  fi
+  if [ -n "$VID" ]; then
+    n=$(basename "$VID"); slug=$(echo "${n%.*}" | tr -c 'A-Za-z0-9_-' '_' | sed 's/_*$//')
+    OUT=reels/${D}_input_${slug}.mp4
+    read w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=' ' "$VID")
+    if [ $((w*16)) -eq $((h*9)) ]; then ffmpeg -loglevel error -y -i "$VID" -vf scale=1080:1920 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k "$OUT"
+    else ffmpeg -loglevel error -y -i "$VID" -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.08[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k "$OUT"; fi
+    echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
+  else
+    OUT=reels/${D}_${TOPIC}.mp4
+    python3 engine/make_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
+    echo "KIND=text_reel"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC"
+  fi;;
+esac
