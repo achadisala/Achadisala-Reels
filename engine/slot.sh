@@ -39,6 +39,34 @@ print(t['caption']+"\n\n🔎 "+key+"\n\n🎁 Follow ചെയ്താൽ 5% OFF
 PY
 }
 case $SLOT in
+youtube)
+  # Today's morning reel as a YouTube Short, with English subtitles. Uploads directly (engine/youtube.py).
+  grep -qxF "yt:$D:$TOPIC" "$STATE/posted.txt" && { echo "YT_ALREADY_POSTED=yt:$D:$TOPIC"; exit 0; }
+  OUT=reels/${D}_${TOPIC}.mp4; SPEC=specs/$TOPIC.json
+  [ -f "$SPEC" ] || python3 engine/make_2d_spec.py queue/$TOPIC.json $SPEC
+  [ -f "$OUT" ] || python3 engine/reel.py $SPEC $OUT
+  python3 engine/subs.py $SPEC reels/${D}_${TOPIC}.en.srt
+  caption > reels/${D}_${TOPIC}.yt.txt
+  META=$(python3 - "$TOPIC" reels/${D}_${TOPIC}.yt.txt <<'PY'
+import json,sys
+t=json.load(open(f'queue/{sys.argv[1]}.json',encoding='utf-8')); en=json.load(open('engine/en.json',encoding='utf-8'))
+e=lambda s: en.get(s,'')
+title=f"{t['title']} | {e(t['title'])} | Achadisala Parippally #Shorts"
+d=open(sys.argv[2],encoding='utf-8').read()
+eng=' '.join(filter(None,[e(t['hook'][0]),e(t['hook'][1])]))+' '+e(t['cta_title'])+': '+', '.join(filter(None,map(e,t['chips'][:3])))+'.'
+d=d.replace('\n\n#',f"\n\n🇬🇧 {eng}\nOrder on WhatsApp: +91 94464 45151 | Achadisala, Parippally, Kollam, Kerala\n\n#Shorts #",1)
+open(sys.argv[2],'w',encoding='utf-8').write(d)
+pl=['Daily Shorts']+(['Gifts for family']if 'nri' in sys.argv[1] or 'gift' in sys.argv[1] else[])+(['Calendars & Festivals']if any(k in sys.argv[1] for k in('calendar','festival','onam','vishu','christmas'))else[])
+tags=['Achadisala','Parippally','Kollam printing','printing shop Kerala',e(t['title']),t['title']]
+print(json.dumps({'title':title,'pl':pl,'tags':','.join(x.replace(',','') for x in tags if x)},ensure_ascii=False))
+PY
+)
+  T=$(echo "$META" | python3 -c 'import json,sys;print(json.load(sys.stdin)["title"])')
+  TG=$(echo "$META" | python3 -c 'import json,sys;print(json.load(sys.stdin)["tags"])')
+  PL=(); while IFS= read -r p; do PL+=(--playlist "$p"); done < <(echo "$META" | python3 -c 'import json,sys;[print(p) for p in json.load(sys.stdin)["pl"]]')
+  echo "KIND=youtube_short"; echo "FILES=$OUT"; echo "TITLE=$T"
+  python3 engine/youtube.py upload --video "$OUT" --title "$T" --desc-file reels/${D}_${TOPIC}.yt.txt --tags "$TG" --srt reels/${D}_${TOPIC}.en.srt "${PL[@]}"
+  echo "MARK=yt:$D:$TOPIC";;
 morning)
   OUT=reels/${D}_${TOPIC}.mp4
   python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
