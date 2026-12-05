@@ -22,10 +22,17 @@ if [ -z "$TOPIC" ]; then
   [ -z "$TOPIC" ] && { echo "QUEUE_EMPTY"; exit 0; }
   echo "$D $TOPIC" >> "$STATE/today.txt"
 fi
-caption() { python3 - "$TOPIC" <<'PY'
-import json,sys
+caption() { python3 - "$TOPIC" "$STATE/tags.txt" "$D" "$SLOT" <<'PY'
+import json,sys,datetime
 t=json.load(open(f'queue/{sys.argv[1]}.json',encoding='utf-8'))
-print(t['caption']+"\n\n🎁 Follow ചെയ്താൽ 5% OFF\n📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം\n\n#achadisala #parippally #kollam #kerala #malayalam #printing "+t['tags'])
+# rotate 4 local pages to tag (one handle per line in tags.txt; '#' lines are comments)
+try: tags=[l.split()[0] for l in open(sys.argv[2],encoding='utf-8') if l.strip() and not l.startswith('#')]
+except OSError: tags=[]
+ment=''
+if tags:
+    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*3+['morning','noon','evening'].index(sys.argv[4]))*4
+    ment='\n\n'+' '.join(tags[(k+i)%len(tags)] for i in range(min(4,len(tags))))
+print(t['caption']+"\n\n🎁 Follow ചെയ്താൽ 5% OFF\n📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം\n\n#achadisala #parippally #kollam #kerala #malayalam #printing "+t['tags']+ment)
 PY
 }
 case $SLOT in
