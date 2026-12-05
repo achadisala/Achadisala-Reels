@@ -11,6 +11,8 @@ STATE=${STATE_DIR:-/mnt/project-files/automation/state}
 mkdir -p "$STATE/queue"; touch "$STATE/posted.txt" "$STATE/today.txt" "$STATE/replied.txt"
 if [ "$SLOT" = mark ]; then echo "$2" >> "$STATE/posted.txt"; echo "MARKED=$2"; exit 0; fi
 cp -n "$STATE"/queue/*.json queue/ 2>/dev/null || true
+# Per-slot content written into the project folder overrides the repo copy (lets content change without a code merge)
+mkdir -p queue/slots; cp "$STATE"/queue/slots/*.json queue/slots/ 2>/dev/null || true
 D=$(TZ=Asia/Kolkata date +%F)
 BR=$(git rev-parse --abbrev-ref HEAD)
 RAW=https://raw.githubusercontent.com/achadisala/Achadisala-Reels/refs/heads/$BR
