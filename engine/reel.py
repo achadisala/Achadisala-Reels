@@ -3,7 +3,7 @@ import json, sys, math, subprocess, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H,FPS=1080,1920,30
 FONT='/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf'
-LOGO='/mnt/project-files/Input/achadi logo.png'
+LOGO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','logo.png')
 RED=(170,38,30); RED2=(205,70,55); CREAM=(245,236,224); GOLD=(244,196,64); DARK=(40,30,28); WHITE=(255,250,240)
 C={'red':RED,'cream':CREAM,'gold':GOLD,'dark':DARK,'white':WHITE}
 _fc={}
