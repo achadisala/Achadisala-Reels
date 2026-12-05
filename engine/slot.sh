@@ -22,6 +22,8 @@ if [ -z "$TOPIC" ]; then
   [ -z "$TOPIC" ] && { echo "QUEUE_EMPTY"; exit 0; }
   echo "$D $TOPIC" >> "$STATE/today.txt"
 fi
+# Optional per-slot version of today's topic (different theme per slot): queue/slots/<topic>.<slot>.json (working copy only, never committed)
+[ -f "queue/slots/$TOPIC.$SLOT.json" ] && cp "queue/slots/$TOPIC.$SLOT.json" "queue/$TOPIC.json"
 caption() { python3 - "$TOPIC" "$STATE/tags.txt" "$D" "$SLOT" <<'PY'
 import json,sys,datetime
 t=json.load(open(f'queue/{sys.argv[1]}.json',encoding='utf-8'))
