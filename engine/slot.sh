@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepare today's content for one slot: morning (text reel), noon (carousel), evening (Input-folder video, else 4:5 image post).
+# Prepare today's content for one slot: morning (2D cartoon reel), noon (carousel), evening (Input-folder video, else 4:5 image post).
 # Prints KIND=, FILES= (repo paths), URLS= (public raw URLs, space separated), CAPTION_FILE=, MARK= (line to append to posted.txt after publishing).
 set -e
 SLOT=$1
@@ -25,7 +25,7 @@ PY
 case $SLOT in
 morning)
   OUT=reels/${D}_${TOPIC}.mp4
-  python3 engine/make_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
+  python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
   echo "KIND=text_reel"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC";;
 noon)
   DIR=posts/${D}_${TOPIC}_carousel
