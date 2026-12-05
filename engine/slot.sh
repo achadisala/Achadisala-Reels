@@ -42,12 +42,12 @@ case $SLOT in
 morning)
   OUT=reels/${D}_${TOPIC}.mp4
   python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
-  echo "KIND=text_reel"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC";;
+  echo "KIND=text_reel"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC"; echo "STORY_URL=$RAW/$OUT";;
 noon)
   DIR=posts/${D}_${TOPIC}_carousel
   python3 engine/posts.py carousel queue/$TOPIC.json $DIR; caption > $DIR/caption.txt
   U=""; for i in 1 2 3 4 5; do U="$U $RAW/$DIR/slide$i.jpg"; done
-  echo "KIND=carousel"; echo "FILES=$DIR"; echo "URLS=${U# }"; echo "CAPTION_FILE=$DIR/caption.txt"; echo "MARK=carousel:$D:$TOPIC";;
+  python3 engine/story.py frame $DIR/slide1.jpg $DIR/story.jpg; echo "KIND=carousel"; echo "STORY_URL=$RAW/$DIR/story.jpg"; echo "FILES=$DIR"; echo "URLS=${U# }"; echo "CAPTION_FILE=$DIR/caption.txt"; echo "MARK=carousel:$D:$TOPIC";;
 evening)
   IN=${INPUT_DIR:-/mnt/project-files/Input}
   VID=""
@@ -65,11 +65,12 @@ evening)
       ffmpeg -loglevel error -y -i "$OUT" -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac "${OUT%.mp4}_sa.mp4" && mv "${OUT%.mp4}_sa.mp4" "$OUT"; fi
     # append the 5% offer end card (logo, Follow 5% OFF, WhatsApp, Parippally)
     ffmpeg -loglevel error -y -i "$OUT" -i assets/endcard_5percent.mp4 -filter_complex "[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]fps=30,format=yuv420p,setsar=1[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 20 -c:a aac -b:a 160k "${OUT%.mp4}_ec.mp4" && mv "${OUT%.mp4}_ec.mp4" "$OUT"
-    echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
+    dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1); [ "$dur" -le 60 ] && echo "STORY_URL=$RAW/$OUT"; echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
   else
     # no new Input video: the morning slot already posted today's reel, so post the 4:5 poster instead
     OUT=posts/${D}_${TOPIC}_post.jpg
     python3 engine/posts.py post queue/$TOPIC.json $OUT; caption > posts/${D}_${TOPIC}_post.caption.txt
-    echo "KIND=image"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=posts/${D}_${TOPIC}_post.caption.txt"; echo "MARK=post:$D:$TOPIC"
+    python3 engine/story.py frame $OUT ${OUT%.jpg}_story.jpg; echo "STORY_URL=$RAW/${OUT%.jpg}_story.jpg"
+    echo "KIND=image"; echo "FILES=$OUT ${OUT%.jpg}_story.jpg"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=posts/${D}_${TOPIC}_post.caption.txt"; echo "MARK=post:$D:$TOPIC"
   fi;;
 esac
