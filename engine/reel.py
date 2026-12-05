@@ -11,12 +11,14 @@ def font(s):
     if s not in _fc: _fc[s]=ImageFont.truetype(FONT,s,layout_engine=ImageFont.Layout.RAQM)
     return _fc[s]
 def bg(kind):
+    if kind=='shop': return cartoon.shop_bg(W,H)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
     else: a,b=np.array((250,244,234)),np.array((232,220,204))
     t=np.clip(d*1.6,0,1)[...,None]; img=(a*(1-t)+b*t)
     img+=np.random.default_rng(1).normal(0,2.5,img.shape)
     return Image.fromarray(np.clip(img,0,255).astype('uint8'))
+import cartoon
 logo=Image.open(LOGO).convert('RGBA')
 def ease(t): t=max(0,min(1,t)); return 1-(1-t)**3
 def text_layer(txt,size,color,shadow=True,pill=None,box=None):
@@ -51,6 +53,17 @@ def clip_frames(name,cw=960,ch=800):
 def element(e):
     k=e.get('type','text')
     if k=='clip': return clip_frames(e['clip'])
+    if k=='char': return lambda t,e=e: cartoon.draw(e['who'],e.get('expr','happy'),e.get('pose','down'),t,(e.get('talk_from',0)<=t<=e.get('talk_to',0)),tuple(e.get('props',())))
+    if k=='counter': return cartoon.counter(W)
+    if k=='bubble':
+        lines=[text_layer(x,e.get('size',66),DARK,shadow=False) for x in e['lines']]
+        bw=max(l.width for l in lines)+40; bh=sum(l.height for l in lines)+40
+        L=Image.new('RGBA',(bw,bh+50),(0,0,0,0)); d=ImageDraw.Draw(L)
+        tx=int(bw*e.get('tail',0.3)); d.polygon([(tx-30,bh-6),(tx+30,bh-6),(tx-10,bh+46)],fill=WHITE,outline=DARK)
+        d.rounded_rectangle([3,3,bw-3,bh-3],radius=40,fill=WHITE,outline=DARK,width=5); d.polygon([(tx-27,bh-9),(tx+27,bh-9),(tx-9,bh+40)],fill=WHITE)
+        y=20
+        for l in lines: L.alpha_composite(l,((bw-l.width)//2,y)); y+=l.height
+        return L
     if k=='logo':
         w=e.get('w',520); im=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
         if e.get('alpha',1)<1: a=im.split()[3].point(lambda v:int(v*e['alpha'])); im.putalpha(a)
@@ -78,11 +91,14 @@ def render(spec,out):
             for e,im in els:
                 st=e.get('at',0)
                 if isinstance(im,list): im=im[min(len(im)-1,max(0,int((t-st)*FPS)))]
+                elif callable(im): im=im(t-st)
                 if t<st: continue
                 if e.get('until') is not None and t>e['until']: continue
                 p_=ease((t-st)/0.45); anim=e.get('anim','up')
                 x=(W-im.width)//2 if 'x' not in e else e['x']; y=e['y']-im.height//2
                 a=p_; im2=im
+                if 'slide' in e: x+=int((1-p_)*e['slide'])
+                if anim=='none': a=1
                 if anim=='up': y+=int((1-p_)*60)
                 elif anim=='pop':
                     s=0.6+0.4*p_+0.08*math.sin(p_*math.pi); im2=im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))))

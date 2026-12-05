@@ -1,0 +1,112 @@
+"""Flat 2D cartoon characters (shop-owner Chettan and Chechi) and a shop background, drawn with PIL.
+draw(who, expr, pose, t, talk, props) -> RGBA image (500x800) for time t seconds."""
+import math
+from PIL import Image, ImageDraw
+S = 2                       # supersample factor
+CW, CH = 500, 800           # output size of one character
+OL = (52, 32, 26)           # outline colour
+SKIN = (201, 138, 96); SKIN_D = (170, 108, 72); CHEEK = (236, 140, 130)
+def _l(d, pts, w, c=OL): d.line([(x*S, y*S) for x, y in pts], fill=c, width=int(w*S), joint='curve')
+def _e(d, cx, cy, rx, ry, fill, ow=6, out=OL): d.ellipse([(cx-rx)*S, (cy-ry)*S, (cx+rx)*S, (cy+ry)*S], fill=fill, outline=out, width=int(ow*S) if out else 0)
+def _arm(d, sx, sy, ang, elbow, col, L1=120, L2=110):
+    a = math.radians(ang); ex, ey = sx + L1*math.sin(a), sy + L1*math.cos(a)
+    b = math.radians(ang + elbow); hx, hy = ex + L2*math.sin(b), ey + L2*math.cos(b)
+    _l(d, [(sx, sy), (ex, ey), (hx, hy)], 44); _l(d, [(sx, sy), (ex, ey), (hx, hy)], 32, col)
+    _e(d, hx, hy, 26, 26, SKIN)
+    return hx, hy
+POSES = {  # (left shoulder angle, elbow), (right ...) ; angle 0 = straight down, positive = toward screen-right
+    'down': ((-12, 6), (12, -6)), 'head': ((-12, 6), (160, 40)), 'wave': ((-12, 6), (150, -30)),
+    'up': ((-150, 10), (150, -10)), 'point': ((-12, 6), (95, 10)), 'idea': ((-12, 6), (150, -20)), 'hips': ((-40, 80), (40, -80)),
+}
+def draw(who, expr='happy', pose='down', t=0.0, talk=False, props=()):
+    im = Image.new('RGBA', (CW*S, CH*S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    bob = 6*math.sin(t*2*math.pi*0.9); hx, hy = 250, 250 + bob          # head centre
+    man = who == 'man'
+    shirt = (250, 248, 240) if man else (124, 204, 196)
+    wobble = 8*math.sin(t*9) if pose == 'wave' else 0
+    (la, le), (ra, re) = POSES.get(pose, POSES['down'])
+    # body
+    top = hy + 150
+    if man: d.polygon([(x*S, y*S) for x, y in [(150, top+40), (350, top+40), (365, 800), (135, 800)]], fill=(255, 255, 255), outline=OL, width=6*S)
+    else: d.polygon([(x*S, y*S) for x, y in [(150, top+40), (350, top+40), (390, 800), (110, 800)]], fill=shirt, outline=OL, width=6*S)
+    d.rounded_rectangle([130*S, top*S, 370*S, (top+260)*S], radius=70*S, fill=shirt, outline=OL, width=6*S)
+    if man: _l(d, [(175, top+10), (215, top+120), (205, top+230)], 26, (232, 120, 130))      # towel on shoulder
+    else:
+        _l(d, [(140, top+30), (250, top+110), (360, top+30)], 22, (240, 150, 60))               # dupatta
+        for k in range(5): _e(d, 250, top+150+k*22, 4, 4, (255, 255, 255), 0, None)
+    _arm(d, 145, top+40, la, le, shirt)
+    _arm(d, 355, top+40, ra + wobble, re, shirt)
+    # neck + head
+    d.rectangle([225*S, (hy+120)*S, 275*S, (top+20)*S], fill=SKIN)
+    if not man: _e(d, 250, hy-40, 175, 175, (30, 24, 24), 0, None)                          # hair behind
+    _e(d, 88, hy+10, 24, 34, SKIN); _e(d, 412, hy+10, 24, 34, SKIN)                           # ears
+    _e(d, hx, hy, 165, 158, SKIN)
+    if man:
+        d.chord([(hx-168)*S, (hy-175)*S, (hx+168)*S, (hy+90)*S], 180, 360, fill=(28, 24, 24), outline=OL, width=6*S)
+        _e(d, hx-40, hy-118, 50, 16, (90, 86, 86), 0, None)                                   # hair shine
+    else:
+        _e(d, hx, hy-185, 62, 55, (30, 24, 24))                                               # bun
+        d.chord([(hx-170)*S, (hy-170)*S, (hx+170)*S, (hy+60)*S], 180, 360, fill=(30, 24, 24), outline=OL, width=6*S)
+        _e(d, 86, hy+60, 10, 10, (244, 196, 64), 3); _e(d, 414, hy+60, 10, 10, (244, 196, 64), 3)   # earrings
+        _e(d, hx, hy-62, 9, 9, (200, 30, 40), 0, None)                                       # bindi
+    # eyes
+    blink = (t % 3.1) < 0.12
+    ey = hy - 5; big = 46 if expr == 'shock' else 40
+    for ex in (hx-62, hx+62):
+        if blink: _l(d, [(ex-34, ey), (ex+34, ey)], 7)
+        else:
+            _e(d, ex, ey, big-6, big, (255, 255, 255))
+            px = 6 if expr == 'idea' else 0; py = 8 if expr == 'sad' else (-8 if expr == 'idea' else 0)
+            _e(d, ex+px, ey+py, 17, 19, (40, 28, 24), 0, None); _e(d, ex+px+6, ey+py-7, 5, 5, (255, 255, 255), 0, None)
+    # eyebrows
+    for sgn, ex in ((-1, hx-62), (1, hx+62)):
+        if expr in ('sad', 'worried'): pts = [(ex-34*sgn, ey-62), (ex+30*sgn, ey-46)]  # inner end raised
+        elif expr == 'shock': pts = [(ex-32, ey-82), (ex+32, ey-82)]
+        elif expr == 'angry': pts = [(ex-34*sgn, ey-46), (ex+30*sgn, ey-64)]
+        else: pts = [(ex-32, ey-60), (ex, ey-68), (ex+32, ey-60)]
+        _l(d, pts, 12, (30, 22, 20))
+    _e(d, hx-105, hy+55, 26, 15, CHEEK, 0, None); _e(d, hx+105, hy+55, 26, 15, CHEEK, 0, None)
+    _e(d, hx, hy+40, 18, 14, SKIN_D, 0, None)                                                 # nose
+    # mouth
+    my = hy + 95; op = abs(math.sin(t*13)) if talk else 0
+    if expr == 'shock': _e(d, hx, my+4, 24, 30, (120, 30, 30))
+    elif op > 0.15: _e(d, hx, my, 34, 8+22*op, (120, 30, 30))
+    elif expr in ('sad', 'worried'): d.arc([(hx-40)*S, my*S, (hx+40)*S, (my+50)*S], 200, 340, fill=OL, width=8*S)
+    else: d.chord([(hx-50)*S, (my-40)*S, (hx+50)*S, (my+30)*S], 0, 180, fill=(140, 40, 40), outline=OL, width=6*S)
+    if man:                                                                                    # mustache
+        for sgn in (-1, 1): d.chord([(hx + (0 if sgn > 0 else -80))*S, (my-48)*S, (hx + (80 if sgn > 0 else 0))*S, (my-4)*S], 180, 360, fill=(28, 24, 24))
+    # props
+    if 'sweat' in props: _e(d, hx+150, hy-60+8*math.sin(t*4), 12, 20, (120, 190, 240), 3)
+    if 'bulb' in props:
+        by = hy - 230 + 6*math.sin(t*5); gl = 120 + int(80*abs(math.sin(t*6)))
+        _e(d, hx+165, by, 58, 58, (255, 236, 120, gl), 0, None); _e(d, hx+165, by, 38, 40, (255, 222, 60))
+        d.rectangle([(hx+150)*S, (by+38)*S, (hx+180)*S, (by+58)*S], fill=(150, 150, 150), outline=OL, width=3*S)
+    if 'sparkle' in props:
+        for k, (sx, sy) in enumerate([(60, 70), (440, 90), (40, 330), (460, 300)]):
+            r = 16 + 10*abs(math.sin(t*5 + k)); _l(d, [(sx-r, sy), (sx+r, sy)], 6, (244, 196, 64)); _l(d, [(sx, sy-r), (sx, sy+r)], 6, (244, 196, 64))
+    out = im.resize((CW, CH), Image.LANCZOS)
+    if 'cloud' in props:
+        c = Image.new('RGBA', (CW*S, 300*S), (0, 0, 0, 0)); cd = ImageDraw.Draw(c)
+        for cx, cy, r in ((170, 120, 70), (250, 90, 90), (335, 125, 65)): _e(cd, cx, cy, r, r*0.8, (120, 128, 140), 0, None)
+        for k in range(6):
+            yy = (160 + ((t*300 + k*45) % 120)); _l(cd, [(150 + k*40, yy), (144 + k*40, yy+24)], 5, (120, 180, 240))
+        out2 = Image.new('RGBA', (CW, CH + 300), (0, 0, 0, 0)); out2.alpha_composite(c.resize((CW, 300), Image.LANCZOS), (0, 0)); out2.alpha_composite(out, (0, 300 - 230)); return out2.crop((0, 0, CW, CH + 70))
+    return out
+def shop_bg(W=1080, H=1920):
+    im = Image.new('RGB', (W*S//2, H*S//2), (250, 232, 205)); d = ImageDraw.Draw(im); s = S/2
+    def R(box, **k): d.rectangle([v*s for v in box], **k)
+    for y in range(0, H, 8): R([0, y, W, y+8], fill=(250 - y//60, 228 - y//50, 200 - y//45))
+    cols = [(220, 70, 60), (60, 140, 200), (244, 196, 64), (90, 170, 110), (200, 90, 160), (240, 140, 60)]
+    for row, y in enumerate((520, 760, 1000)):
+        x = 60
+        while x < W - 120:
+            w = 60 + (x*7 + row*13) % 70; h = 90 + (x*3 + row*29) % 80
+            R([x, y-h, x+w, y], fill=cols[(x//37 + row) % 6], outline=OL, width=int(4*s)); x += w + 18
+        R([30, y, W-30, y+26], fill=(150, 96, 60), outline=OL, width=int(5*s))
+    return im.resize((W, H), Image.LANCZOS)
+def counter(W=1080):
+    im = Image.new('RGBA', (W, 520), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 40, W, 520], fill=(178, 40, 32), outline=OL, width=6)
+    d.rectangle([0, 0, W, 50], fill=(150, 96, 60), outline=OL, width=6)
+    for x in range(40, W, 140): d.line([x, 70, x, 500], fill=(150, 30, 24), width=4)
+    return im
