@@ -1,0 +1,108 @@
+"""Achadisala kinetic-text reel renderer. Usage: python3 reel.py spec.json out.mp4"""
+import json, sys, math, subprocess, os, numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+W,H,FPS=1080,1920,30
+FONT='/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf'
+LOGO='/mnt/project-files/Input/achadi logo.png'
+RED=(170,38,30); RED2=(205,70,55); CREAM=(245,236,224); GOLD=(244,196,64); DARK=(40,30,28); WHITE=(255,250,240)
+C={'red':RED,'cream':CREAM,'gold':GOLD,'dark':DARK,'white':WHITE}
+_fc={}
+def font(s):
+    if s not in _fc: _fc[s]=ImageFont.truetype(FONT,s,layout_engine=ImageFont.Layout.RAQM)
+    return _fc[s]
+def bg(kind):
+    y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
+    if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
+    else: a,b=np.array((250,244,234)),np.array((232,220,204))
+    t=np.clip(d*1.6,0,1)[...,None]; img=(a*(1-t)+b*t)
+    img+=np.random.default_rng(1).normal(0,2.5,img.shape)
+    return Image.fromarray(np.clip(img,0,255).astype('uint8'))
+logo=Image.open(LOGO).convert('RGBA')
+def ease(t): t=max(0,min(1,t)); return 1-(1-t)**3
+def text_layer(txt,size,color,shadow=True,pill=None,box=None):
+    maxw=880 if (pill or box) else 1010
+    while True:
+        f=font(size); bb=f.getbbox(txt); tw,th=bb[2]-bb[0],bb[3]-bb[1]
+        if tw<=maxw or size<30: break
+        size-=4
+    px,py=(55,26) if (pill or box) else (20,20)
+    w,h=tw+px*2+20,th+py*2+30
+    L=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(L)
+    if pill:
+        fill,out=pill; d.rounded_rectangle([8,8,w-8,h-8],radius=h//2,fill=fill,outline=out,width=5)
+    ox,oy=(w-tw)//2-bb[0],(h-th)//2-bb[1]
+    if shadow:
+        S=Image.new('RGBA',(w,h),(0,0,0,0)); ImageDraw.Draw(S).text((ox+5,oy+7),txt,font=f,fill=(0,0,0,110))
+        L=Image.alpha_composite(L,S.filter(ImageFilter.GaussianBlur(4))); d=ImageDraw.Draw(L)
+    d.text((ox,oy),txt,font=f,fill=color)
+    return L
+def element(e):
+    k=e.get('type','text')
+    if k=='logo':
+        w=e.get('w',520); im=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
+        if e.get('alpha',1)<1: a=im.split()[3].point(lambda v:int(v*e['alpha'])); im.putalpha(a)
+        return im
+    if k=='box':
+        bw,bh=e.get('w',990),e.get('h',460); L=Image.new('RGBA',(bw,bh),(0,0,0,0)); d=ImageDraw.Draw(L)
+        d.rounded_rectangle([0,0,bw-1,bh-1],radius=30,fill=RED); d.rounded_rectangle([22,22,bw-23,bh-23],radius=20,outline=GOLD,width=3)
+        t1=text_layer(e['title'],e.get('size',150),GOLD); L.alpha_composite(t1,((bw-t1.width)//2,int(bh*0.12)))
+        t2=text_layer(e['sub'],80,WHITE); L.alpha_composite(t2,((bw-t2.width)//2,int(bh*0.55)))
+        return L
+    col=C.get(e.get('color','dark'),DARK)
+    pill=None
+    if e.get('pill')=='outline': pill=(WHITE+(255,),RED+(255,))
+    if e.get('pill')=='gold': pill=(GOLD+(255,),None)
+    return text_layer(e['text'],e.get('size',80),col,shadow=e.get('shadow',True),pill=pill)
+def render(spec,out):
+    tmp=out+'.frames.mp4'
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18',tmp],stdin=subprocess.PIPE)
+    total=0
+    for sc in spec['scenes']:
+        base=bg(sc.get('bg','cream')).convert('RGBA'); els=[(e,element(e)) for e in sc['elements']]
+        n=int(sc['dur']*FPS)
+        for i in range(n):
+            t=i/FPS; fr=base.copy()
+            for e,im in els:
+                st=e.get('at',0); 
+                if t<st: continue
+                if e.get('until') is not None and t>e['until']: continue
+                p_=ease((t-st)/0.45); anim=e.get('anim','up')
+                x=(W-im.width)//2 if 'x' not in e else e['x']; y=e['y']-im.height//2
+                a=p_; im2=im
+                if anim=='up': y+=int((1-p_)*60)
+                elif anim=='pop':
+                    s=0.6+0.4*p_+0.08*math.sin(p_*math.pi); im2=im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))))
+                    x=(W-im2.width)//2; y=e['y']-im2.height//2
+                elif anim=='pulse':
+                    s=1+0.04*math.sin((t-st)*6); im2=im.resize((int(im.width*s),int(im.height*s))); x=(W-im2.width)//2; y=e['y']-im2.height//2
+                if a<1:
+                    im2=im2.copy(); al=im2.split()[3].point(lambda v,a=a:int(v*a)); im2.putalpha(al)
+                fr.alpha_composite(im2,(int(x),int(y)))
+            # scene fade in/out
+            fa=min(1,i/6,(n-1-i)/6) if sc.get('fade',True) else 1
+            img=fr.convert('RGB')
+            if fa<1: img=Image.blend(Image.new('RGB',(W,H),(0,0,0) if sc.get('bg')=='red' else (255,255,255)),img,max(0,fa)*0.6+0.4)
+            p.stdin.write(img.tobytes())
+        total+=sc['dur']
+    p.stdin.close(); p.wait()
+    music=out+'.wav'; make_music(total,music)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-i',music,'-c:v','copy','-c:a','aac','-b:a','160k','-shortest',out],check=True)
+    os.remove(tmp); os.remove(music)
+def make_music(dur,path,sr=44100):
+    t=np.arange(int(dur*sr))/sr; bpm=100; beat=60/bpm
+    prog=[(220,277.2,329.6),(196,246.9,293.7),(174.6,220,261.6),(196,246.9,293.7)]
+    out=np.zeros_like(t)
+    for k in range(int(dur/(beat*4))+1):
+        ch=prog[k%4]; s0=k*beat*4; m=(t>=s0)&(t<s0+beat*4); tt=t[m]-s0
+        env=np.minimum(1,tt*4)*np.exp(-tt*0.3)
+        for f in ch: out[m]+=0.06*np.sin(2*np.pi*f*tt)*env+0.02*np.sin(2*np.pi*2*f*tt)*env
+    for b in range(int(dur/beat)+1):
+        s0=b*beat; m=(t>=s0)&(t<s0+0.25); tt=t[m]-s0
+        out[m]+=0.35*np.sin(2*np.pi*(55+90*np.exp(-tt*30))*tt)*np.exp(-tt*14)
+        s1=s0+beat/2; m=(t>=s1)&(t<s1+0.05); tt=t[m]-s1
+        out[m]+=0.05*np.random.default_rng(b).normal(0,1,m.sum())*np.exp(-tt*80)
+    fade=np.minimum(1,np.minimum(t/0.8,(dur-t)/1.5)); out*=fade
+    out=(out/np.max(np.abs(out))*0.6*32767).astype(np.int16)
+    import wave; w=wave.open(path,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes()); w.close()
+if __name__=='__main__':
+    render(json.load(open(sys.argv[1],encoding='utf-8')),sys.argv[2])

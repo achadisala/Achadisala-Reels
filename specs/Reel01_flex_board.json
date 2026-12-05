@@ -1,0 +1,188 @@
+{
+ "title": "ഫ്ലെക്സ് ബോർഡ്",
+ "scenes": [
+  {
+   "bg": "red",
+   "dur": 4,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 460,
+     "alpha": 0.55,
+     "y": 330,
+     "at": 0
+    },
+    {
+     "text": "നിങ്ങളുടെ കടയുടെ ബോർഡ്",
+     "size": 84,
+     "color": "white",
+     "y": 900,
+     "at": 0.2
+    },
+    {
+     "text": "ദൂരെ നിന്ന് കാണുന്നുണ്ടോ?",
+     "size": 96,
+     "color": "gold",
+     "y": 1080,
+     "at": 1.4,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 4.5,
+   "elements": [
+    {
+     "text": "ദിവസവും നൂറുകണക്കിന് ആളുകൾ",
+     "size": 66,
+     "color": "dark",
+     "y": 700,
+     "at": 0.1
+    },
+    {
+     "text": "കടയുടെ മുന്നിലൂടെ പോകുന്നു...",
+     "size": 74,
+     "color": "red",
+     "y": 830,
+     "at": 0.8
+    },
+    {
+     "text": "പക്ഷേ, ബോർഡ് മങ്ങിയതാണെങ്കിൽ",
+     "size": 70,
+     "color": "dark",
+     "y": 1150,
+     "at": 2.0
+    },
+    {
+     "text": "അവർ കട കാണില്ല!",
+     "size": 110,
+     "color": "red",
+     "y": 1320,
+     "at": 2.9,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "red",
+   "dur": 4.5,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 460,
+     "alpha": 0.55,
+     "y": 330,
+     "at": 0
+    },
+    {
+     "text": "ഒരു നല്ല ബോർഡ്",
+     "size": 100,
+     "color": "white",
+     "y": 800,
+     "at": 0.1
+    },
+    {
+     "text": "24 മണിക്കൂറും",
+     "size": 130,
+     "color": "gold",
+     "y": 1000,
+     "at": 1.0,
+     "anim": "pop"
+    },
+    {
+     "text": "ഓടുന്ന പരസ്യം!",
+     "size": 120,
+     "color": "white",
+     "y": 1180,
+     "at": 1.8,
+     "anim": "pop"
+    },
+    {
+     "text": "ഒറ്റത്തവണ ചെലവ്, വർഷങ്ങളോളം ഫലം.",
+     "size": 54,
+     "color": "white",
+     "y": 1420,
+     "at": 2.8
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 10,
+   "fade": false,
+   "elements": [
+    {
+     "text": "ഫ്ലെക്സ് & ബോർഡുകൾ",
+     "size": 104,
+     "color": "red",
+     "y": 220,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "ഡിസൈൻ മുതൽ പ്രിന്റിംഗ് വരെ",
+     "size": 62,
+     "color": "dark",
+     "y": 350,
+     "at": 0.6
+    },
+    {
+     "text": "ഫ്ലെക്സ് ഡിസൈൻ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 520,
+     "at": 1.1
+    },
+    {
+     "text": "ഫ്ലെക്സ് പ്രിന്റിംഗ്",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 665,
+     "at": 1.4
+    },
+    {
+     "text": "സ്റ്റിക്കർ & സൺബോർഡ്",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 810,
+     "at": 1.7
+    },
+    {
+     "type": "box",
+     "title": "അച്ചടിശാല",
+     "sub": "പാരിപ്പള്ളി",
+     "w": 990,
+     "h": 430,
+     "y": 1150,
+     "at": 2.4,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 80,
+     "color": "red",
+     "y": 1500,
+     "at": 3.4,
+     "anim": "pop"
+    },
+    {
+     "text": "94464 45151",
+     "size": 76,
+     "color": "dark",
+     "pill": "gold",
+     "shadow": false,
+     "y": 1720,
+     "at": 4.2,
+     "anim": "pop"
+    }
+   ]
+  }
+ ]
+}
