@@ -33,7 +33,7 @@ noon)
   U=""; for i in 1 2 3 4 5; do U="$U $RAW/$DIR/slide$i.jpg"; done
   echo "KIND=carousel"; echo "FILES=$DIR"; echo "URLS=${U# }"; echo "CAPTION_FILE=$DIR/caption.txt"; echo "MARK=carousel:$D:$TOPIC";;
 evening)
-  IN=/mnt/project-files/Input
+  IN=${INPUT_DIR:-/mnt/project-files/Input}
   VID=""
   if [ -d "$IN" ]; then
     while IFS= read -r f; do n=$(basename "$f"); grep -qxF "video:$n" posted.txt || { VID="$f"; break; }; done < <(find "$IN" -maxdepth 2 -type f \( -iname '*.mp4' -o -iname '*.mov' \) -printf '%T@ %p\n' 2>/dev/null | sort -n | cut -d' ' -f2-)
@@ -41,9 +41,14 @@ evening)
   if [ -n "$VID" ]; then
     n=$(basename "$VID"); slug=$(echo "${n%.*}" | tr -c 'A-Za-z0-9_-' '_' | sed 's/_*$//')
     OUT=reels/${D}_input_${slug}.mp4
-    read w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=' ' "$VID")
+    IFS=x read w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$VID")
     if [ $((w*16)) -eq $((h*9)) ]; then ffmpeg -loglevel error -y -i "$VID" -vf scale=1080:1920 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k "$OUT"
     else ffmpeg -loglevel error -y -i "$VID" -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.08[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k "$OUT"; fi
+    # inputs with no audio track get a silent one so the end card concat works
+    if [ -z "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$OUT")" ]; then
+      ffmpeg -loglevel error -y -i "$OUT" -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac "${OUT%.mp4}_sa.mp4" && mv "${OUT%.mp4}_sa.mp4" "$OUT"; fi
+    # append the 5% offer end card (logo, Follow 5% OFF, WhatsApp, Parippally)
+    ffmpeg -loglevel error -y -i "$OUT" -i assets/endcard_5percent.mp4 -filter_complex "[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]fps=30,format=yuv420p,setsar=1[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 20 -c:a aac -b:a 160k "${OUT%.mp4}_ec.mp4" && mv "${OUT%.mp4}_ec.mp4" "$OUT"
     echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
   else
     OUT=reels/${D}_${TOPIC}.mp4
