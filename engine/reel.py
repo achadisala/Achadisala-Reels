@@ -115,7 +115,11 @@ def render(spec,out):
             p.stdin.write(img.tobytes())
         total+=sc['dur']
     p.stdin.close(); p.wait()
-    music=out+'.wav'; make_music(total,music)
+    music=out+'.wav'
+    jingle=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','jingle.mp3')
+    if os.path.exists(jingle):  # shop's own original jingle (no copyright claims), looped/trimmed to the reel, faded out
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-stream_loop','-1','-i',jingle,'-t',str(total),'-af',f'afade=t=out:st={max(0,total-1.5)}:d=1.5','-ar','44100',music],check=True)
+    else: make_music(total,music)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-i',music,'-c:v','copy','-c:a','aac','-b:a','160k','-shortest',out],check=True)
     os.remove(tmp); os.remove(music)
 def make_music(dur,path,sr=44100):
