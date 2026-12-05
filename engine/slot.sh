@@ -1,20 +1,26 @@
 #!/bin/bash
 # Prepare today's content for one slot: morning (2D cartoon reel), noon (carousel), evening (Input-folder video, else 4:5 image post).
-# Prints KIND=, FILES= (repo paths), URLS= (public raw URLs, space separated), CAPTION_FILE=, MARK= (line to append to posted.txt after publishing).
+# Prints KIND=, FILES= (repo paths), URLS= (public raw URLs on the CURRENT branch, space separated), CAPTION_FILE=, MARK=.
+# Shared state lives in the project folder ($STATE: posted.txt, today.txt, replied.txt, queue/), because scheduled runs push to their own branch, not main.
+# After publishing: bash engine/slot.sh mark '<MARK line>'
 set -e
 SLOT=$1
 cd "$(dirname "$0")/.."
 fc-list | grep -q Manjari || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fonts-smc libraqm0 >/dev/null)
-touch posted.txt today.txt
+STATE=${STATE_DIR:-/mnt/project-files/automation/state}
+mkdir -p "$STATE/queue"; touch "$STATE/posted.txt" "$STATE/today.txt" "$STATE/replied.txt"
+if [ "$SLOT" = mark ]; then echo "$2" >> "$STATE/posted.txt"; echo "MARKED=$2"; exit 0; fi
+cp -n "$STATE"/queue/*.json queue/ 2>/dev/null || true
 D=$(TZ=Asia/Kolkata date +%F)
-RAW=https://raw.githubusercontent.com/achadisala/Achadisala-Reels/main
+BR=$(git rev-parse --abbrev-ref HEAD)
+RAW=https://raw.githubusercontent.com/achadisala/Achadisala-Reels/refs/heads/$BR
 mkdir -p reels posts
 # Topic of the day: reuse today's if already chosen, else next topic not yet used.
-TOPIC=$(awk -v d="$D" '$1==d{print $2}' today.txt | tail -1)
+TOPIC=$(awk -v d="$D" '$1==d{print $2}' "$STATE/today.txt" | tail -1)
 if [ -z "$TOPIC" ]; then
-  TOPIC=$(for f in queue/*.json; do b=$(basename $f .json); grep -q " $b\$" today.txt || { echo $b; break; }; done)
+  TOPIC=$(for f in queue/*.json; do b=$(basename $f .json); grep -q " $b\$" "$STATE/today.txt" || { echo $b; break; }; done)
   [ -z "$TOPIC" ] && { echo "QUEUE_EMPTY"; exit 0; }
-  echo "$D $TOPIC" >> today.txt
+  echo "$D $TOPIC" >> "$STATE/today.txt"
 fi
 caption() { python3 - "$TOPIC" <<'PY'
 import json,sys
@@ -36,7 +42,7 @@ evening)
   IN=${INPUT_DIR:-/mnt/project-files/Input}
   VID=""
   if [ -d "$IN" ]; then
-    while IFS= read -r f; do n=$(basename "$f"); grep -qxF "video:$n" posted.txt || { VID="$f"; break; }; done < <(find "$IN" -maxdepth 2 -type f \( -iname '*.mp4' -o -iname '*.mov' \) -printf '%T@ %p\n' 2>/dev/null | sort -n | cut -d' ' -f2-)
+    while IFS= read -r f; do n=$(basename "$f"); grep -qxF "video:$n" "$STATE/posted.txt" || { VID="$f"; break; }; done < <(find "$IN" -maxdepth 2 -type f \( -iname '*.mp4' -o -iname '*.mov' \) -printf '%T@ %p\n' 2>/dev/null | sort -n | cut -d' ' -f2-)
   fi
   if [ -n "$VID" ]; then
     n=$(basename "$VID"); slug=$(echo "${n%.*}" | tr -c 'A-Za-z0-9_-' '_' | sed 's/_*$//')
