@@ -36,8 +36,21 @@ def text_layer(txt,size,color,shadow=True,pill=None,box=None):
         L=Image.alpha_composite(L,S.filter(ImageFilter.GaussianBlur(4))); d=ImageDraw.Draw(L)
     d.text((ox,oy),txt,font=f,fill=color)
     return L
+CLIPS=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','clips')
+def clip_frames(name,cw=960,ch=800):
+    raw=subprocess.run(['ffmpeg','-loglevel','error','-i',os.path.join(CLIPS,name+'.mp4'),'-vf',f'scale={cw}:{ch}','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout
+    n=len(raw)//(cw*ch*3); fr=[]
+    m=Image.new('L',(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle([0,0,cw-1,ch-1],radius=44,fill=255)
+    for i in range(n):
+        im=Image.frombytes('RGB',(cw,ch),raw[i*cw*ch*3:(i+1)*cw*ch*3]).convert('RGBA'); im.putalpha(m)
+        L=Image.new('RGBA',(cw+40,ch+40),(0,0,0,0)); d=ImageDraw.Draw(L)
+        d.rounded_rectangle([4,10,cw+36,ch+38],radius=54,fill=(0,0,0,70))
+        d.rounded_rectangle([8,8,cw+31,ch+31],radius=52,fill=GOLD+(255,))
+        L.alpha_composite(im,(20,20)); fr.append(L)
+    return fr
 def element(e):
     k=e.get('type','text')
+    if k=='clip': return clip_frames(e['clip'])
     if k=='logo':
         w=e.get('w',520); im=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
         if e.get('alpha',1)<1: a=im.split()[3].point(lambda v:int(v*e['alpha'])); im.putalpha(a)
@@ -63,7 +76,8 @@ def render(spec,out):
         for i in range(n):
             t=i/FPS; fr=base.copy()
             for e,im in els:
-                st=e.get('at',0); 
+                st=e.get('at',0)
+                if isinstance(im,list): im=im[min(len(im)-1,max(0,int((t-st)*FPS)))]
                 if t<st: continue
                 if e.get('until') is not None and t>e['until']: continue
                 p_=ease((t-st)/0.45); anim=e.get('anim','up')
