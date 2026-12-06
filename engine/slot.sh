@@ -45,8 +45,21 @@ PY
 case $SLOT in
 morning)
   OUT=reels/${D}_${TOPIC}.mp4
-  python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT; caption > reels/${D}_${TOPIC}.caption.txt
-  echo "KIND=text_reel"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC"; echo "STORY_URL=$RAW/$OUT";;
+  if [ "$2" = vo-lines ]; then python3 engine/vo_lines.py queue/$TOPIC.json; exit 0; fi
+  if [ -n "$VO_JSON" ]; then
+    # Malayalam voice-over: one clip per scene (lines from engine/vo_lines.py), scenes stretch to fit.
+    # Needs the clip host (elevenlabsusercontent.com) allowed in the environment's network access.
+    VJ=reels/${D}_${TOPIC}.vo.json; cp "$VO_JSON" $VJ
+    python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json $VJ; python3 engine/reel.py specs/$TOPIC.json $OUT
+    python3 engine/mix_vo.py --starts specs/$TOPIC.json $VJ
+    if python3 engine/mix_vo.py $VJ $OUT ${OUT%.mp4}_vo.mp4 >/dev/null; then mv ${OUT%.mp4}_vo.mp4 $OUT; else echo "VO_FAILED=1"; fi
+    FINAL=$OUT; FILES="$OUT $VJ"
+  else
+    python3 engine/make_2d_spec.py queue/$TOPIC.json specs/$TOPIC.json; python3 engine/reel.py specs/$TOPIC.json $OUT
+    FINAL=$OUT; FILES=$OUT
+  fi
+  caption > reels/${D}_${TOPIC}.caption.txt
+  echo "KIND=text_reel"; echo "FILES=$FILES"; echo "URLS=$RAW/$FINAL"; echo "CAPTION_FILE=reels/${D}_${TOPIC}.caption.txt"; echo "MARK=reel:$D:$TOPIC"; echo "STORY_URL=$RAW/$FINAL";;
 noon)
   DIR=posts/${D}_${TOPIC}_carousel
   python3 engine/posts.py carousel queue/$TOPIC.json $DIR; caption > $DIR/caption.txt
