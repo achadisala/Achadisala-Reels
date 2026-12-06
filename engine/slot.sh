@@ -39,7 +39,10 @@ if tags:
 import os
 kw=json.load(open(os.path.join('engine','keywords.json'),encoding='utf-8'))
 key=t.get('keywords') or next((v for k,v in kw.items() if k!='_default' and k in sys.argv[1]),kw['_default'])
-print(t['caption']+"\n\n🔎 "+key+"\n\n🎁 Follow ചെയ്താൽ 5% OFF\n📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം\n\n#achadisala #parippally #kollam #kollamprinting #printingshop #kerala "+t['tags']+ment)
+# Instagram now caps captions at 5 hashtags: 2 topic tags + 3 brand/local tags
+topic=[h for h in t['tags'].split() if h.startswith('#') and h.lower() not in ('#achadisala','#parippally','#kollam')][:2]
+hs=' '.join(topic+['#achadisala','#parippally','#kollam'])
+print(t['caption']+"\n\n🔎 "+key+"\n\n🎁 Follow ചെയ്താൽ 5% OFF\n📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം\n\n"+hs+ment)
 PY
 }
 case $SLOT in
