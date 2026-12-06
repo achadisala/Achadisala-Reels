@@ -1,5 +1,7 @@
 """Build a 2D cartoon reel spec (shop-owner Chettan and Chechi at the shop counter) from a topic JSON, then the CTA.
-Usage: make_2d_spec.py topic.json spec.json"""
+Usage: make_2d_spec.py topic.json spec.json [vo.json]
+vo.json (optional): {"clips": [{"url": ..., "dur": seconds}, x5]} -- one voice-over clip per scene;
+each scene is stretched so its clip fits (0.3 s lead-in, 0.4 s tail)."""
 import json, sys
 t = json.load(open(sys.argv[1], encoding='utf-8'))
 L = lambda **k: k
@@ -24,4 +26,8 @@ spec = {'title': t['title'], 'scenes': [
       [L(type='box', title='അച്ചടിശാല', sub='പാരിപ്പള്ളി', w=990, h=430, y=1150, at=2.4, anim='pop'),
        L(text='Follow ചെയ്താൽ 5% OFF', size=80, color='red', y=1500, at=3.4, anim='pop'),
        L(text='94464 45151', size=76, color='dark', pill='gold', shadow=False, y=1720, at=4.2, anim='pop')]}]}
+if len(sys.argv) > 3:
+    vo = json.load(open(sys.argv[3], encoding='utf-8'))['clips']
+    for sc, c in zip(spec['scenes'], vo):
+        sc['dur'] = round(max(sc['dur'], float(c['dur']) + 0.7), 2)
 json.dump(spec, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
