@@ -17,6 +17,8 @@ def bg(kind):
     if kind=='pop': return cartoon.pop_bg(W,H)
     if kind=='dubai': return cartoon.dubai_bg(W,H)
     if kind=='home': return cartoon.home_bg(W,H)
+    if kind=='night_shop': return cartoon.night_shop_bg(W,H)
+    if kind=='glow_shop': return cartoon.night_shop_bg(W,H,lit=True)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
     else: a,b=np.array((250,244,234)),np.array((232,220,204))
@@ -60,6 +62,7 @@ def element(e):
     if k=='clip': return clip_frames(e['clip'])
     if k=='char': return lambda t,e=e: cartoon.draw(e['who'],e.get('expr','happy'),e.get('pose','down'),t,(e.get('talk_from',0)<=t<=e.get('talk_to',0)),tuple(e.get('props',())))
     if k=='counter': return cartoon.counter(W)
+    if k=='marquee': return lambda t,e=e: cartoon.marquee(e['text'],max(0,t),e.get('w',900),e.get('h',190),e.get('speed',260))
     if k=='bubble':
         lines=[text_layer(x,e.get('size',66),DARK,shadow=False) for x in e['lines']]
         bw=max(l.width for l in lines)+40; bh=sum(l.height for l in lines)+40

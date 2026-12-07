@@ -1,7 +1,7 @@
 """Flat 2D cartoon characters (shop-owner Chettan and Chechi) and a shop background, drawn with PIL.
 draw(who, expr, pose, t, talk, props) -> RGBA image (500x800) for time t seconds."""
 import math
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 S = 2                       # supersample factor
 CW, CH = 500, 800           # output size of one character
 OL = (52, 32, 26)           # outline colour
@@ -193,3 +193,44 @@ def home_bg(W=1080, H=1920):
         for k in range(6): d.ellipse([px-70+k*24, 1240-(k % 2)*30, px-30+k*24, 1290-(k % 2)*30], fill=(60, 180, 90))
         d.ellipse([px-14, 1230, px+14, 1258], fill=(255, 80, 120))
     return im
+def night_shop_bg(W=1080, H=1920, lit=False):
+    """Shop front at night. lit=False: dull and dark, blank board (the 'before'). lit=True: glowing board, string lights, warm light spill (the 'after')."""
+    im = campus_bg(W, H).convert('RGB')
+    import numpy as np
+    a = np.asarray(im).astype('float32')
+    night = np.array([30, 34, 80], 'float32')
+    a = a*0.28 + night*0.5
+    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); d = ImageDraw.Draw(im)
+    d.ellipse([840, 130, 960, 250], fill=(250, 245, 210))
+    for sx, sy in ((120, 160), (300, 90), (520, 230), (700, 120), (420, 380), (980, 380)): d.ellipse([sx-5, sy-5, sx+5, sy+5], fill=(255, 255, 255))
+    if not lit:
+        d.rectangle([130, 500, 950, 640], fill=(70, 60, 60), outline=(20, 20, 30), width=6)       # blank, unlit board
+        return im
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.rounded_rectangle([90, 460, 990, 690], radius=40, fill=(255, 210, 80, 150))
+    g = g.filter(ImageFilter.GaussianBlur(40)); im = Image.alpha_composite(im.convert('RGBA'), g).convert('RGB'); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(255, 236, 150), outline=(255, 255, 255), width=6)    # lit board
+    d.polygon([(150, 1440), (930, 1440), (1080, 1920), (0, 1920)], fill=(120, 100, 70))         # light spill on ground
+    cols = [(255, 80, 120), (255, 210, 60), (80, 220, 140), (80, 170, 255), (255, 140, 40)]
+    for k, x in enumerate(range(160, 930, 60)): d.ellipse([x-11, 712, x+11, 738], fill=cols[k % 5])
+    return im
+def marquee(text, t, w=900, h=190, speed=260):
+    """LED scrolling board: black panel, glowing amber dot-matrix text moving right to left."""
+    from PIL import ImageFont
+    f = ImageFont.truetype('/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf', 120, layout_engine=ImageFont.Layout.RAQM)
+    bb = f.getbbox(text); tw = bb[2]-bb[0]
+    L = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle([0, 0, w-1, h-1], radius=18, fill=(12, 12, 16, 255), outline=(150, 150, 160, 255), width=8)
+    T = Image.new('RGBA', (w, h), (0, 0, 0, 0)); td = ImageDraw.Draw(T)
+    x = w - int((t*speed) % (tw + w))
+    td.text((x - bb[0], (h - (bb[3]-bb[1]))//2 - bb[1]), text, font=f, fill=(255, 170, 30, 255))
+    glow = T.filter(ImageFilter.GaussianBlur(7))
+    mask = Image.new('L', (w, h), 0); md = ImageDraw.Draw(mask)
+    for yy in range(14, h-10, 9):
+        for xx in range(14, w-10, 9): md.rectangle([xx, yy, xx+6, yy+6], fill=255)
+    dots = Image.new('RGBA', (w, h), (0, 0, 0, 0)); dots.paste(T, (0, 0), mask)
+    clip = Image.new('L', (w, h), 0); ImageDraw.Draw(clip).rounded_rectangle([10, 10, w-11, h-11], radius=12, fill=255)
+    for layer in (glow, dots):
+        a = layer.split()[3]; a = Image.composite(a, Image.new('L', (w, h), 0), clip); layer.putalpha(a)
+        L.alpha_composite(layer)
+    return L
