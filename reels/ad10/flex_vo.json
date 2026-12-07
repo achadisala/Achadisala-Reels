@@ -1,0 +1,21 @@
+{
+ "clips": [
+  {
+   "url": "reels/ad10/flex_vo1.mp3",
+   "dur": 2.56
+  },
+  {
+   "url": "reels/ad10/flex_vo2.mp3",
+   "dur": 2.96
+  },
+  {
+   "url": "reels/ad10/flex_vo3.mp3",
+   "dur": 2.88
+  }
+ ],
+ "starts": [
+  0.3,
+  3.26,
+  6.9
+ ]
+}

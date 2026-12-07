@@ -234,3 +234,47 @@ def marquee(text, t, w=900, h=190, speed=260):
         a = layer.split()[3]; a = Image.composite(a, Image.new('L', (w, h), 0), clip); layer.putalpha(a)
         L.alpha_composite(layer)
     return L
+def rain_bg(W=1080, H=1920):
+    """Rainy grey evening junction: closed shutters, a blank grey board, puddles, rain streaks (the 'before')."""
+    im = _grad(W, H, (70, 84, 110), (40, 48, 70)); d = ImageDraw.Draw(im)
+    for k in range(9): d.ellipse([-120 + k*150, 40 + (k % 3)*30, 140 + k*150, 220 + (k % 3)*30], fill=(95, 105, 130))   # clouds
+    d.rectangle([40, 420, W-40, 1440], fill=(120, 116, 112), outline=OL, width=6)
+    d.rectangle([130, 500, 950, 640], fill=(90, 90, 96), outline=(30, 30, 40), width=6)                              # blank board
+    for x0 in (80, 560):
+        d.rectangle([x0, 720, x0+440, 1440], fill=(150, 150, 158), outline=OL, width=5)                              # shutters
+        for y in range(740, 1440, 34): d.line([x0+6, y, x0+434, y], fill=(110, 110, 120), width=4)
+    d.rectangle([0, 1440, W, H], fill=(60, 62, 72))
+    for k in range(7): d.ellipse([60 + k*150, 1560 + (k % 2)*140, 200 + k*150, 1600 + (k % 2)*140], fill=(95, 110, 140))  # puddles
+    for k in range(160):
+        x = (k*97) % W; y = (k*331) % H; d.line([x, y, x-14, y+52], fill=(190, 205, 230), width=3)                 # rain
+    return im
+def print_bg(W=1080, H=1920):
+    """Inside the print shop: teal wall, a fresh colourful flex banner on top, big-format printer, rolls of flex, warm lights."""
+    im = _grad(W, H, (40, 190, 200), (20, 120, 160)); d = ImageDraw.Draw(im)
+    for x in range(140, W, 260):                                                                             # ceiling lights
+        d.line([x, 0, x, 90], fill=OL, width=4); d.polygon([(x-50, 90), (x+50, 90), (x+30, 130), (x-30, 130)], fill=(255, 220, 90), outline=OL)
+    rb = [(255, 70, 90), (255, 150, 40), (255, 220, 60), (90, 210, 120), (70, 160, 255), (170, 90, 230)]
+    d.rounded_rectangle([60, 440, W-60, 720], radius=20, fill=(255, 255, 255), outline=OL, width=8)          # fresh flex banner
+    for k, c in enumerate(rb): d.rectangle([80 + k*((W-160)//6), 670, 80 + (k+1)*((W-160)//6), 700], fill=c)
+    d.ellipse([90, 460, 170, 540], fill=(255, 220, 60)); d.ellipse([W-170, 460, W-90, 540], fill=(255, 90, 140))
+    for k in range(4):                                                                                       # flex rolls
+        x = 70 + k*70; d.rectangle([x, 1040, x+56, 1440], fill=rb[k], outline=OL, width=4); d.ellipse([x, 1020, x+56, 1060], fill=(240, 240, 240), outline=OL, width=4)
+    d.rounded_rectangle([520, 1180, 1040, 1440], radius=18, fill=(70, 80, 100), outline=OL, width=6)          # printer
+    d.rectangle([560, 1220, 1000, 1250], fill=(30, 30, 40)); d.rectangle([600, 1250, 960, 1440], fill=(255, 255, 255), outline=OL, width=3)
+    for k, c in enumerate(rb): d.rectangle([620 + k*55, 1290, 665 + k*55, 1400], fill=c)
+    d.rectangle([0, 1440, W, H], fill=(230, 200, 150)); d.rectangle([0, 1440, W, 1470], fill=(190, 150, 100))
+    for k in range(40):
+        x = (k*173) % W; y = 760 + (k*89) % 240; d.ellipse([x, y, x+10, y+10], fill=(255, 255, 200))       # sparkles
+    return im
+def burst_bg(W=1080, H=1920):
+    """CTA background: deep blue with yellow sunburst rays and stars (a different look from pop_bg)."""
+    import numpy as np
+    im = _grad(W, H, (30, 40, 140), (10, 140, 190)).convert('RGB'); d = ImageDraw.Draw(im)
+    cx, cy = W//2, 720
+    for k in range(24):
+        a0 = math.radians(k*15); a1 = math.radians(k*15 + 7)
+        d.polygon([(cx, cy), (cx + 2400*math.cos(a0), cy + 2400*math.sin(a0)), (cx + 2400*math.cos(a1), cy + 2400*math.sin(a1))], fill=(60, 90, 190) if k % 2 else (40, 70, 170))
+    for k in range(40):
+        x = (k*211) % W; y = (k*317) % H; r = 6 + k % 3*4
+        d.polygon([(x, y-r*2), (x+r//2, y-r//2), (x+r*2, y), (x+r//2, y+r//2), (x, y+r*2), (x-r//2, y+r//2), (x-r*2, y), (x-r//2, y-r//2)], fill=(255, 230, 90))
+    return im

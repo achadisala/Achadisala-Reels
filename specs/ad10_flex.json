@@ -1,0 +1,186 @@
+{
+ "title": "ബോർഡ് ഇല്ലാത്ത കട",
+ "scenes": [
+  {
+   "bg": "rain",
+   "dur": 2.96,
+   "fade": false,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "shock",
+     "pose": "head",
+     "x": 290,
+     "y": 1120,
+     "at": -0.3,
+     "anim": "none",
+     "talk_from": 0.3,
+     "talk_to": 2.6,
+     "props": [
+      "sweat"
+     ]
+    },
+    {
+     "text": "നാളെ ഉദ്ഘാടനം!",
+     "size": 84,
+     "color": "dark",
+     "y": 300,
+     "at": 0,
+     "anim": "none",
+     "pill": "gold",
+     "shadow": false
+    },
+    {
+     "text": "ബോർഡ് ആയില്ല!",
+     "size": 120,
+     "color": "gold",
+     "y": 1640,
+     "at": 0,
+     "anim": "none"
+    }
+   ]
+  },
+  {
+   "bg": "print",
+   "dur": 3.64,
+   "elements": [
+    {
+     "text": "ഗ്രാൻഡ് ഓപ്പണിംഗ്",
+     "size": 96,
+     "color": "red",
+     "y": 570,
+     "at": 0,
+     "anim": "none",
+     "shadow": false
+    },
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "happy",
+     "pose": "up",
+     "x": 20,
+     "y": 1120,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0,
+     "talk_to": 0,
+     "props": [
+      "sparkle"
+     ]
+    },
+    {
+     "type": "char",
+     "who": "woman",
+     "expr": "idea",
+     "pose": "idea",
+     "x": 560,
+     "y": 1120,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.2,
+     "talk_to": 3.6,
+     "props": [
+      "bulb"
+     ],
+     "slide": 600
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "വലിയ കളർ ഫ്ലെക്സ് ബോർഡ്!"
+     ],
+     "tail": 0.75,
+     "y": 300,
+     "at": 0.2,
+     "anim": "pop"
+    },
+    {
+     "text": "ഇനി എല്ലാവരും കാണും!",
+     "size": 86,
+     "color": "red",
+     "y": 1600,
+     "at": 0.9,
+     "anim": "pop",
+     "pill": "gold",
+     "shadow": false
+    },
+    {
+     "text": "ഉദ്ഘാടനം",
+     "size": 54,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 1730,
+     "x": 30,
+     "at": 1.4,
+     "anim": "up"
+    },
+    {
+     "text": "കല്യാണം",
+     "size": 54,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 1730,
+     "x": 375,
+     "at": 1.5999999999999999,
+     "anim": "up"
+    },
+    {
+     "text": "ഉത്സവം",
+     "size": 54,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 1730,
+     "x": 720,
+     "at": 1.7999999999999998,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "bg": "burst",
+   "dur": 3.4,
+   "fade": false,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 520,
+     "y": 360,
+     "at": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "box",
+     "title": "അച്ചടിശാല",
+     "sub": "പാരിപ്പള്ളി, കൊല്ലം",
+     "w": 960,
+     "h": 400,
+     "y": 880,
+     "at": 0.2,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 88,
+     "color": "white",
+     "y": 1290,
+     "at": 0.6,
+     "anim": "pop"
+    },
+    {
+     "text": "WhatsApp 94464 45151",
+     "size": 76,
+     "color": "dark",
+     "y": 1480,
+     "at": 1.0,
+     "anim": "pop",
+     "pill": "gold",
+     "shadow": false
+    }
+   ]
+  }
+ ]
+}

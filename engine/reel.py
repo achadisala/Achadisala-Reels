@@ -18,6 +18,7 @@ def bg(kind):
     if kind=='dubai': return cartoon.dubai_bg(W,H)
     if kind=='home': return cartoon.home_bg(W,H)
     if kind=='night_shop': return cartoon.night_shop_bg(W,H)
+    if kind in ('rain','print','burst'): return getattr(cartoon,kind+'_bg')(W,H)
     if kind=='glow_shop': return cartoon.night_shop_bg(W,H,lit=True)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
