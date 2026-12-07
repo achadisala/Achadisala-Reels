@@ -160,3 +160,36 @@ def pop_bg(W=1080, H=1920):
     for k in range(70):
         x = (k*137) % W; y = (k*263) % H; d.rectangle([x, y, x+16, y+28], fill=cols[k % 4])
     return im
+def dubai_bg(W=1080, H=1920):
+    """Gulf city at dusk: orange-pink sky, skyline with lit windows, tall tower, palm trees, balcony rail."""
+    im = _grad(W, H, (255, 120, 80), (120, 50, 150)); d = ImageDraw.Draw(im)
+    d.ellipse([120, 360, 300, 540], fill=(255, 230, 120))
+    blds = [(0, 900, 150), (150, 760, 140), (290, 980, 120), (410, 600, 110), (520, 820, 150), (670, 700, 130), (800, 920, 140), (940, 780, 140)]
+    for x, top, w in blds:
+        d.rectangle([x, top, x+w, 1500], fill=(60, 40, 110), outline=(40, 25, 80), width=4)
+        for wy in range(top+30, 1480, 60):
+            for wx in range(x+18, x+w-20, 36): d.rectangle([wx, wy, wx+16, wy+26], fill=(255, 220, 110) if (wx*7+wy) % 3 else (90, 70, 150))
+    d.polygon([(860, 1500), (880, 260), (900, 140), (920, 260), (940, 1500)], fill=(80, 60, 140), outline=(255, 200, 120), width=4)   # tall tower
+    for px in (70, 1010):
+        d.line([px, 1500, px+10, 1100], fill=(110, 70, 40), width=22)
+        for a in range(-80, 100, 32): d.line([px+10, 1100, px+10+int(130*math.sin(math.radians(a))), 1100+int(60*math.cos(math.radians(a)))-40], fill=(40, 170, 90), width=18)
+    d.rectangle([0, 1440, W, H], fill=(70, 50, 90)); d.rectangle([0, 1440, W, 1470], fill=(200, 200, 220))
+    for x in range(0, W, 60): d.line([x, 1470, x, 1700], fill=(200, 200, 220), width=8)
+    return im
+def home_bg(W=1080, H=1920):
+    """Kerala home sit-out: tiled roof, green walls, pillars, plants, rangoli floor, flowers."""
+    im = _grad(W, H, (120, 210, 255), (200, 245, 255)); d = ImageDraw.Draw(im)
+    d.polygon([(0, 420), (W//2, 160), (W, 420)], fill=(200, 80, 50), outline=OL)
+    for y in range(220, 420, 36): d.line([(W//2 - (y-160)*2, y), (W//2 + (y-160)*2, y)], fill=(170, 60, 40), width=5)
+    d.rectangle([0, 420, W, 1450], fill=(120, 210, 160), outline=OL, width=6)
+    d.rectangle([380, 600, 700, 1450], fill=(150, 90, 50), outline=OL, width=6); d.rectangle([400, 620, 680, 1430], fill=(180, 110, 60))  # door
+    for x in (60, 960): d.rectangle([x, 420, x+60, 1450], fill=(255, 245, 225), outline=OL, width=5)
+    d.rectangle([150, 600, 330, 820], fill=(255, 220, 120), outline=OL, width=6); d.rectangle([750, 600, 930, 820], fill=(255, 220, 120), outline=OL, width=6)
+    d.rectangle([0, 1450, W, H], fill=(240, 120, 80))
+    cols = [(255, 230, 80), (255, 255, 255), (80, 200, 255), (255, 80, 160)]
+    for k, r in enumerate((260, 200, 140, 80)): d.ellipse([W//2-r, 1700-r//2, W//2+r, 1700+r//2], fill=cols[k], outline=OL, width=3)  # rangoli
+    for px in (140, 940):
+        d.rectangle([px-40, 1330, px+40, 1450], fill=(200, 100, 60), outline=OL, width=4)
+        for k in range(6): d.ellipse([px-70+k*24, 1240-(k % 2)*30, px-30+k*24, 1290-(k % 2)*30], fill=(60, 180, 90))
+        d.ellipse([px-14, 1230, px+14, 1258], fill=(255, 80, 120))
+    return im

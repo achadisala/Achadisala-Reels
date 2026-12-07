@@ -21,6 +21,12 @@ spec = {'title': t['title'], 'scenes': [
   {'bg': 'pop', 'dur': 5.0, 'fade': False, 'elements': [L(type='logo', w=560, y=380, at=0, anim='pop'),
       L(type='box', title='അച്ചടിശാല', sub='പാരിപ്പള്ളി, കൊല്ലം', w=960, h=400, y=900, at=0.3, anim='pop'),
       say('Follow ചെയ്താൽ 5% OFF', 1290, 1.0, 'white', 88), say('WhatsApp 94464 45151', 1480, 1.6, 'dark', 76, 'pop', 'gold')]}]}
+# optional per-topic locations and minimum scene lengths (e.g. to keep a reel inside a 25-40 s window)
+for sc, b in zip(spec['scenes'], t.get('bgs', [])): sc['bg'] = b
+for sc, m in zip(spec['scenes'], t.get('min_durs', [])): sc['dur'] = max(sc['dur'], m)
+if t.get('board') is not None:
+    for e in spec['scenes'][2]['elements']:
+        if e.get('text') == 'അച്ചടിശാല': e['text'] = t['board'] or ' '
 if len(sys.argv) > 3:
     vo = json.load(open(sys.argv[3], encoding='utf-8'))['clips']
     for sc, c in zip(spec['scenes'], vo):

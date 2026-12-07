@@ -15,6 +15,8 @@ def bg(kind):
     if kind=='room': return cartoon.room_bg(W,H)
     if kind=='campus': return cartoon.campus_bg(W,H)
     if kind=='pop': return cartoon.pop_bg(W,H)
+    if kind=='dubai': return cartoon.dubai_bg(W,H)
+    if kind=='home': return cartoon.home_bg(W,H)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
     else: a,b=np.array((250,244,234)),np.array((232,220,204))
