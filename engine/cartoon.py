@@ -110,3 +110,53 @@ def counter(W=1080):
     d.rectangle([0, 0, W, 50], fill=(150, 96, 60), outline=OL, width=6)
     for x in range(40, W, 140): d.line([x, 70, x, 500], fill=(150, 30, 24), width=4)
     return im
+def _grad(W, H, top, bot):
+    import numpy as np
+    t = np.linspace(0, 1, H)[:, None, None]
+    a = np.array(top)[None, None, :]; b = np.array(bot)[None, None, :]
+    return Image.fromarray(np.repeat((a*(1-t) + b*t), W, axis=1).astype('uint8'))
+def room_bg(W=1080, H=1920):
+    """Night study room: purple sky in the window, moon, string lights, posters, desk with laptop and paper pile."""
+    im = _grad(W, H, (58, 34, 120), (160, 60, 150)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([600, 170, 1000, 620], radius=26, fill=(24, 22, 80), outline=(255, 214, 90), width=14)   # window
+    d.line([800, 170, 800, 620], fill=(255, 214, 90), width=10); d.line([600, 395, 1000, 395], fill=(255, 214, 90), width=10)
+    d.ellipse([850, 220, 960, 330], fill=(255, 244, 190))
+    for sx, sy in ((650, 250), (720, 470), (900, 520), (660, 560), (760, 230)): d.ellipse([sx-6, sy-6, sx+6, sy+6], fill=(255, 255, 255))
+    d.rounded_rectangle([70, 230, 330, 560], radius=14, fill=(255, 120, 80), outline=OL, width=6)                 # posters
+    d.ellipse([140, 300, 260, 420], fill=(255, 220, 70)); d.rectangle([110, 460, 290, 500], fill=(70, 200, 190))
+    d.rounded_rectangle([380, 300, 540, 520], radius=14, fill=(60, 200, 160), outline=OL, width=6)
+    d.polygon([(460, 330), (510, 470), (410, 470)], fill=(255, 90, 140))
+    cols = [(255, 80, 120), (255, 210, 60), (80, 220, 140), (80, 170, 255), (255, 140, 40)]
+    for k, x in enumerate(range(20, W, 70)):                                                                      # string lights
+        y = 120 + int(30*math.sin(x/120)); d.ellipse([x-13, y-6, x+13, y+26], fill=cols[k % 5]); d.ellipse([x-26, y-18, x+26, y+38], outline=cols[k % 5])
+    d.line([(x, 120 + int(30*math.sin(x/120))) for x in range(0, W, 10)], fill=(40, 30, 60), width=4)
+    d.rectangle([0, 1420, W, H], fill=(110, 60, 40)); d.rectangle([0, 1420, W, 1460], fill=(150, 90, 55))           # desk
+    d.rounded_rectangle([640, 1260, 1000, 1440], radius=10, fill=(70, 80, 110), outline=OL, width=6)               # laptop
+    d.rectangle([665, 1280, 975, 1420], fill=(120, 230, 255))
+    for k in range(7): d.rectangle([60+k*6, 1400-k*24, 360+k*6, 1420-k*24], fill=(255, 255, 255) if k % 2 else (250, 240, 210), outline=OL, width=3)  # paper pile
+    d.ellipse([470, 1300, 590, 1330], fill=(255, 230, 120, 80)); d.polygon([(500, 1200), (560, 1200), (590, 1300), (470, 1300)], fill=(255, 200, 60), outline=OL)  # lamp
+    return im
+def campus_bg(W=1080, H=1920):
+    """Bright sunny day: blue sky, sun, clouds, trees, colourful shop front with the Achadisala board."""
+    im = _grad(W, H, (90, 190, 255), (200, 240, 255)); d = ImageDraw.Draw(im)
+    d.ellipse([820, 110, 1000, 290], fill=(255, 220, 60)); d.ellipse([790, 80, 1030, 320], outline=(255, 236, 140), width=10)
+    for cx, cy in ((180, 220), (560, 160)):
+        for dx, r in ((-60, 50), (0, 70), (60, 50)): d.ellipse([cx+dx-r, cy-r, cx+dx+r, cy+r], fill=(255, 255, 255))
+    for tx in (60, 1000):                                                                                         # trees
+        d.rectangle([tx-20, 700, tx+20, 1100], fill=(130, 80, 40)); d.ellipse([tx-140, 470, tx+140, 800], fill=(60, 190, 90), outline=OL, width=5)
+    d.rectangle([150, 560, 930, 1440], fill=(255, 245, 225), outline=OL, width=6)                                  # shop front
+    d.rectangle([130, 500, 950, 640], fill=(200, 40, 40), outline=OL, width=6)
+    for k, x in enumerate(range(150, 930, 78)): d.rectangle([x, 640, x+78, 720], fill=(255, 200, 40) if k % 2 else (255, 255, 255), outline=OL, width=3)  # awning
+    for k, x in enumerate((210, 420, 640)):
+        d.rectangle([x, 800, x+170, 1060], fill=[(255, 120, 150), (90, 200, 255), (120, 220, 120)][k], outline=OL, width=5)
+    d.rectangle([0, 1440, W, H], fill=(250, 200, 120)); d.rectangle([0, 1440, W, 1480], fill=(230, 170, 90))
+    for k, x in enumerate(range(30, W, 120)): d.polygon([(x, 30), (x+60, 30), (x+30, 100)], fill=[(255, 80, 120), (255, 210, 60), (80, 200, 140), (80, 160, 255)][k % 4])  # bunting
+    d.line([0, 30, W, 30], fill=OL, width=4)
+    return im
+def pop_bg(W=1080, H=1920):
+    """Bright CTA background: magenta-to-orange with confetti."""
+    im = _grad(W, H, (230, 40, 120), (255, 150, 40)); d = ImageDraw.Draw(im)
+    cols = [(255, 230, 80), (80, 220, 255), (255, 255, 255), (120, 255, 160)]
+    for k in range(70):
+        x = (k*137) % W; y = (k*263) % H; d.rectangle([x, y, x+16, y+28], fill=cols[k % 4])
+    return im
