@@ -307,3 +307,27 @@ def inside_bg(W=1080, H=1920, lit=False):
     g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
     for lx in (270, 540, 810): gd.ellipse([lx-180, 120, lx+180, 560], fill=(255, 230, 150, 90))
     g = g.filter(ImageFilter.GaussianBlur(50)); return Image.alpha_composite(im.convert('RGBA'), g).convert('RGB')
+def playground_bg(W=1080, H=1920, lit=False):
+    """Village playground (jersey): sky, stands with colourful crowd, goalposts, green field, banner panel. lit = sunny and bright; unlit = overcast and dull."""
+    im = _grad(W, H, (90, 190, 255), (210, 240, 255)) if lit else _grad(W, H, (150, 160, 175), (205, 210, 215)); d = ImageDraw.Draw(im)
+    if lit: d.ellipse([60, 90, 240, 270], fill=(255, 222, 70))
+    d.rectangle([0, 700, W, 1000], fill=(150, 150, 160), outline=OL, width=5)                          # stands
+    cols = [(255, 80, 120), (255, 210, 60), (80, 200, 255), (120, 220, 120), (255, 140, 40)]
+    for k, x in enumerate(range(10, W, 70)):
+        for j, y in enumerate((730, 810, 890)): d.ellipse([x, y, x+56, y+56], fill=cols[(k+j) % 5], outline=OL, width=3)
+    d.rectangle([130, 500, 950, 640], fill=(210, 36, 40) if lit else (110, 110, 112), outline=(255, 255, 255) if lit else OL, width=8)   # banner panel
+    d.rectangle([0, 1000, W, H], fill=(60, 180, 90) if lit else (90, 130, 100))
+    for k in range(0, 8): d.rectangle([0, 1000+k*120, W, 1060+k*120], fill=(50, 165, 80) if lit else (80, 120, 92))
+    d.rectangle([300, 1060, 780, 1064], fill=(255, 255, 255)); d.rectangle([300, 1060, 304, 1250], fill=(255, 255, 255)); d.rectangle([776, 1060, 780, 1250], fill=(255, 255, 255))   # goal
+    return im
+def studio_bg(W=1080, H=1920, lit=False):
+    """Design studio (logo): pastel wall, easel with colour swatches, desk with monitor. lit = colourful and bright; unlit = grey and dim."""
+    im = _grad(W, H, (255, 205, 225), (255, 240, 200)) if lit else _grad(W, H, (130, 135, 150), (170, 172, 180)); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(60, 60, 64) if not lit else (255, 255, 255), outline=OL, width=6)  # wall frame
+    d.polygon([(720, 1400), (790, 760), (860, 1400)], outline=OL, fill=None); d.rectangle([640, 760, 940, 1080], fill=(250, 250, 250), outline=OL, width=6)  # easel
+    cols = [(255, 80, 120), (255, 210, 60), (80, 200, 255), (120, 220, 120), (160, 120, 255), (255, 140, 40)]
+    for k, c in enumerate(cols): d.ellipse([60+k*60, 1010, 110+k*60, 1060], fill=c if lit else (120, 120, 125), outline=OL, width=3)   # swatches
+    if lit: d.ellipse([720, 830, 860, 970], fill=(255, 90, 140), outline=OL, width=5)
+    d.rectangle([0, 1440, W, H], fill=(190, 150, 110)); d.rounded_rectangle([40, 1300, 330, 1440], radius=10, fill=(70, 80, 110), outline=OL, width=6)
+    d.rectangle([60, 1318, 310, 1420], fill=(120, 230, 255) if lit else (90, 100, 110))
+    return im if lit else _dim(im, 0.8, (0, 0, 12))
