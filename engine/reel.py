@@ -12,6 +12,27 @@ def font(s):
     return _fc[s]
 def bg(kind):
     if kind=='shop': return cartoon.shop_bg(W,H)
+    if kind=='room': return cartoon.room_bg(W,H)
+    if kind=='campus': return cartoon.campus_bg(W,H)
+    if kind=='pop': return cartoon.pop_bg(W,H)
+    if kind=='dubai': return cartoon.dubai_bg(W,H)
+    if kind=='home': return cartoon.home_bg(W,H)
+    if kind=='build_dull': return cartoon.building_bg(W,H)
+    if kind=='build_done': return cartoon.building_bg(W,H,True)
+    if kind=='street_dark': return cartoon.street_bg(W,H)
+    if kind=='street_glow': return cartoon.street_bg(W,H,True)
+    if kind=='inside_dim': return cartoon.inside_bg(W,H)
+    if kind=='inside_lit': return cartoon.inside_bg(W,H,True)
+    if kind=='play_dull': return cartoon.playground_bg(W,H)
+    if kind=='play_lit': return cartoon.playground_bg(W,H,True)
+    if kind=='studio_dull': return cartoon.studio_bg(W,H)
+    if kind=='studio_lit': return cartoon.studio_bg(W,H,True)
+    if kind=='pop_blue': return cartoon.pop_bg(W,H,(30,100,230),(110,220,255))
+    if kind=='pop_violet': return cartoon.pop_bg(W,H,(120,50,200),(255,90,160))
+    if kind=='pop_teal': return cartoon.pop_bg(W,H,(20,150,170),(110,60,200))
+    if kind=='pop_green': return cartoon.pop_bg(W,H,(250,170,30),(30,160,120))
+    if kind=='night_shop': return cartoon.night_shop_bg(W,H)
+    if kind=='glow_shop': return cartoon.night_shop_bg(W,H,lit=True)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
     else: a,b=np.array((250,244,234)),np.array((232,220,204))
@@ -55,6 +76,7 @@ def element(e):
     if k=='clip': return clip_frames(e['clip'])
     if k=='char': return lambda t,e=e: cartoon.draw(e['who'],e.get('expr','happy'),e.get('pose','down'),t,(e.get('talk_from',0)<=t<=e.get('talk_to',0)),tuple(e.get('props',())))
     if k=='counter': return cartoon.counter(W)
+    if k=='marquee': return lambda t,e=e: cartoon.marquee(e['text'],max(0,t),e.get('w',900),e.get('h',190),e.get('speed',260))
     if k=='bubble':
         lines=[text_layer(x,e.get('size',66),DARK,shadow=False) for x in e['lines']]
         bw=max(l.width for l in lines)+40; bh=sum(l.height for l in lines)+40
