@@ -12,8 +12,8 @@ counter = L(type='counter', y=1610, at=0, anim='none')
 def bubble(lines, tail, at): return L(type='bubble', lines=lines, tail=tail, y=380, at=at, anim='pop')
 def say(text, y, at, color='white', size=80, anim='up'): return L(text=text, size=size, color=color, y=y, at=at, anim=anim)
 spec = {'title': t['title'], 'scenes': [
-  {'bg': 'shop', 'dur': 4.2, 'elements': [man(290, 'worried', 'head', (0.3, 2.2), ('sweat',)), counter,
-      bubble([t['hook'][0]], 0.5, 0.3), say(t['hook'][1], 1600, 1.5, 'gold', 92, 'pop')]},
+  {'bg': 'shop', 'dur': 4.2, 'elements': [man(290, 'worried', 'head', (0.2, 2.2), ('sweat',)), counter,
+      bubble([t['hook'][0]], 0.5, 0.0), say(t['hook'][1], 1600, 0.0, 'gold', 104, 'none')]},
   {'bg': 'shop', 'dur': 5.0, 'elements': [man(290, 'sad', 'down', (0.3, 2.6), ('cloud',)), counter,
       bubble(t['problem'][:2], 0.5, 0.3), say(t['problem'][2], 1530, 2.0, 'white', 70), say(t['problem'][3], 1680, 2.8, 'gold', 90, 'pop')]},
   {'bg': 'shop', 'dur': 5.0, 'elements': [man(20, 'shock', 'down'), woman(560, 'idea', 'idea', (0.8, 3.0), ('bulb',), slide=600), counter,

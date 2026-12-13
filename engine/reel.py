@@ -100,16 +100,26 @@ def element(e):
     pill=None
     if e.get('pill')=='outline': pill=(WHITE+(255,),RED+(255,))
     if e.get('pill')=='gold': pill=(GOLD+(255,),None)
+    if e.get('pill')=='band': pill=((20,14,12,175),None)
     return text_layer(e['text'],e.get('size',80),col,shadow=e.get('shadow',True),pill=pill)
 def render(spec,out):
     tmp=out+'.frames.mp4'
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18',tmp],stdin=subprocess.PIPE)
     total=0
     for sc in spec['scenes']:
-        base=bg(sc.get('bg','cream')).convert('RGBA'); els=[(e,element(e)) for e in sc['elements']]
+        kb=None
+        if sc.get('img'):  # 3D still with a slow Ken Burns zoom (z0 -> z1), cover-cropped to 9:16
+            src=Image.open(sc['img']).convert('RGB'); s0=max(W/src.width,H/src.height)*1.0
+            src=src.resize((int(src.width*s0*1.15)+2,int(src.height*s0*1.15)+2),Image.LANCZOS); kb=(src,sc.get('z0',1.0),sc.get('z1',1.08))
+        base=None if kb else bg(sc.get('bg','cream')).convert('RGBA'); els=[(e,element(e)) for e in sc['elements']]
         n=int(sc['dur']*FPS)
         for i in range(n):
-            t=i/FPS; fr=base.copy()
+            t=i/FPS
+            if kb:
+                src,z0,z1=kb; z=z0+(z1-z0)*i/max(1,n-1); cw,ch=int(W*1.15/z),int(H*1.15/z)
+                cw,ch=min(cw,src.width),min(ch,src.height); x0,y0=(src.width-cw)//2,int((src.height-ch)*sc.get('fy',0.5))
+                fr=src.crop((x0,y0,x0+cw,y0+ch)).resize((W,H),Image.BILINEAR).convert('RGBA')
+            else: fr=base.copy()
             for e,im in els:
                 st=e.get('at',0)
                 if isinstance(im,list): im=im[min(len(im)-1,max(0,int((t-st)*FPS)))]
