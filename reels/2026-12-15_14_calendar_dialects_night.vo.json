@@ -1,0 +1,31 @@
+{
+ "clips": [
+  {
+   "url": "/tmp/claude-0/r/t0.mp3",
+   "dur": 6.58
+  },
+  {
+   "url": "/tmp/claude-0/r/t1.mp3",
+   "dur": 7.58
+  },
+  {
+   "url": "/tmp/claude-0/r/t2.mp3",
+   "dur": 10.61
+  },
+  {
+   "url": "/tmp/claude-0/r/t3.mp3",
+   "dur": 6.92
+  },
+  {
+   "url": "/tmp/claude-0/r/t4.mp3",
+   "dur": 8.96
+  }
+ ],
+ "starts": [
+  0.3,
+  7.58,
+  15.86,
+  27.17,
+  34.79
+ ]
+}
