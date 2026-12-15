@@ -86,6 +86,15 @@ def element(e):
         y=20
         for l in lines: L.alpha_composite(l,((bw-l.width)//2,y)); y+=l.height
         return L
+    if k=='photo':  # a real product photo (e.g. a framed print), gold border + soft shadow
+        w=e.get('w',820); im=Image.open(e['src']).convert('RGBA'); h=int(im.height*w/im.width)
+        if e.get('maxh') and h>e['maxh']: h=e['maxh']; w=int(im.width*h/im.height)
+        im=im.resize((w,h),Image.LANCZOS)
+        L=Image.new('RGBA',(w+40,h+40),(0,0,0,0)); d=ImageDraw.Draw(L)
+        d.rounded_rectangle([6,14,w+36,h+38],radius=26,fill=(0,0,0,80))
+        d.rounded_rectangle([4,4,w+33,h+33],radius=24,fill=GOLD+(255,))
+        m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],radius=16,fill=255); im.putalpha(m)
+        L.alpha_composite(im,(18,18)); return L
     if k=='logo':
         w=e.get('w',520); im=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
         if e.get('alpha',1)<1: a=im.split()[3].point(lambda v:int(v*e['alpha'])); im.putalpha(a)

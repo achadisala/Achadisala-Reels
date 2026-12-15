@@ -1,0 +1,31 @@
+{
+ "clips": [
+  {
+   "url": "/tmp/claude-0/-home-user/3667ff5f-2928-5c3f-92d0-837d8434c5f4/scratchpad/r2/c0.mp3",
+   "dur": 4.44
+  },
+  {
+   "url": "/tmp/claude-0/-home-user/3667ff5f-2928-5c3f-92d0-837d8434c5f4/scratchpad/r2/c1.mp3",
+   "dur": 7.55
+  },
+  {
+   "url": "/tmp/claude-0/-home-user/3667ff5f-2928-5c3f-92d0-837d8434c5f4/scratchpad/r2/c2.mp3",
+   "dur": 9.87
+  },
+  {
+   "url": "/tmp/claude-0/-home-user/3667ff5f-2928-5c3f-92d0-837d8434c5f4/scratchpad/r2/c3.mp3",
+   "dur": 7.47
+  },
+  {
+   "url": "/tmp/claude-0/-home-user/3667ff5f-2928-5c3f-92d0-837d8434c5f4/scratchpad/r2/c4.mp3",
+   "dur": 12.04
+  }
+ ],
+ "starts": [
+  0.3,
+  5.44,
+  13.69,
+  24.26,
+  32.43
+ ]
+}
