@@ -1,7 +1,7 @@
 """Flat 2D cartoon characters (shop-owner Chettan and Chechi) and a shop background, drawn with PIL.
 draw(who, expr, pose, t, talk, props) -> RGBA image (500x800) for time t seconds."""
 import math
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 S = 2                       # supersample factor
 CW, CH = 500, 800           # output size of one character
 OL = (52, 32, 26)           # outline colour
@@ -110,3 +110,224 @@ def counter(W=1080):
     d.rectangle([0, 0, W, 50], fill=(150, 96, 60), outline=OL, width=6)
     for x in range(40, W, 140): d.line([x, 70, x, 500], fill=(150, 30, 24), width=4)
     return im
+def _grad(W, H, top, bot):
+    import numpy as np
+    t = np.linspace(0, 1, H)[:, None, None]
+    a = np.array(top)[None, None, :]; b = np.array(bot)[None, None, :]
+    return Image.fromarray(np.repeat((a*(1-t) + b*t), W, axis=1).astype('uint8'))
+def room_bg(W=1080, H=1920):
+    """Night study room: purple sky in the window, moon, string lights, posters, desk with laptop and paper pile."""
+    im = _grad(W, H, (58, 34, 120), (160, 60, 150)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([600, 170, 1000, 620], radius=26, fill=(24, 22, 80), outline=(255, 214, 90), width=14)   # window
+    d.line([800, 170, 800, 620], fill=(255, 214, 90), width=10); d.line([600, 395, 1000, 395], fill=(255, 214, 90), width=10)
+    d.ellipse([850, 220, 960, 330], fill=(255, 244, 190))
+    for sx, sy in ((650, 250), (720, 470), (900, 520), (660, 560), (760, 230)): d.ellipse([sx-6, sy-6, sx+6, sy+6], fill=(255, 255, 255))
+    d.rounded_rectangle([70, 230, 330, 560], radius=14, fill=(255, 120, 80), outline=OL, width=6)                 # posters
+    d.ellipse([140, 300, 260, 420], fill=(255, 220, 70)); d.rectangle([110, 460, 290, 500], fill=(70, 200, 190))
+    d.rounded_rectangle([380, 300, 540, 520], radius=14, fill=(60, 200, 160), outline=OL, width=6)
+    d.polygon([(460, 330), (510, 470), (410, 470)], fill=(255, 90, 140))
+    cols = [(255, 80, 120), (255, 210, 60), (80, 220, 140), (80, 170, 255), (255, 140, 40)]
+    for k, x in enumerate(range(20, W, 70)):                                                                      # string lights
+        y = 120 + int(30*math.sin(x/120)); d.ellipse([x-13, y-6, x+13, y+26], fill=cols[k % 5]); d.ellipse([x-26, y-18, x+26, y+38], outline=cols[k % 5])
+    d.line([(x, 120 + int(30*math.sin(x/120))) for x in range(0, W, 10)], fill=(40, 30, 60), width=4)
+    d.rectangle([0, 1420, W, H], fill=(110, 60, 40)); d.rectangle([0, 1420, W, 1460], fill=(150, 90, 55))           # desk
+    d.rounded_rectangle([640, 1260, 1000, 1440], radius=10, fill=(70, 80, 110), outline=OL, width=6)               # laptop
+    d.rectangle([665, 1280, 975, 1420], fill=(120, 230, 255))
+    for k in range(7): d.rectangle([60+k*6, 1400-k*24, 360+k*6, 1420-k*24], fill=(255, 255, 255) if k % 2 else (250, 240, 210), outline=OL, width=3)  # paper pile
+    d.ellipse([470, 1300, 590, 1330], fill=(255, 230, 120, 80)); d.polygon([(500, 1200), (560, 1200), (590, 1300), (470, 1300)], fill=(255, 200, 60), outline=OL)  # lamp
+    return im
+def campus_bg(W=1080, H=1920):
+    """Bright sunny day: blue sky, sun, clouds, trees, colourful shop front with the Achadisala board."""
+    im = _grad(W, H, (90, 190, 255), (200, 240, 255)); d = ImageDraw.Draw(im)
+    d.ellipse([820, 110, 1000, 290], fill=(255, 220, 60)); d.ellipse([790, 80, 1030, 320], outline=(255, 236, 140), width=10)
+    for cx, cy in ((180, 220), (560, 160)):
+        for dx, r in ((-60, 50), (0, 70), (60, 50)): d.ellipse([cx+dx-r, cy-r, cx+dx+r, cy+r], fill=(255, 255, 255))
+    for tx in (60, 1000):                                                                                         # trees
+        d.rectangle([tx-20, 700, tx+20, 1100], fill=(130, 80, 40)); d.ellipse([tx-140, 470, tx+140, 800], fill=(60, 190, 90), outline=OL, width=5)
+    d.rectangle([150, 560, 930, 1440], fill=(255, 245, 225), outline=OL, width=6)                                  # shop front
+    d.rectangle([130, 500, 950, 640], fill=(200, 40, 40), outline=OL, width=6)
+    for k, x in enumerate(range(150, 930, 78)): d.rectangle([x, 640, x+78, 720], fill=(255, 200, 40) if k % 2 else (255, 255, 255), outline=OL, width=3)  # awning
+    for k, x in enumerate((210, 420, 640)):
+        d.rectangle([x, 800, x+170, 1060], fill=[(255, 120, 150), (90, 200, 255), (120, 220, 120)][k], outline=OL, width=5)
+    d.rectangle([0, 1440, W, H], fill=(250, 200, 120)); d.rectangle([0, 1440, W, 1480], fill=(230, 170, 90))
+    for k, x in enumerate(range(30, W, 120)): d.polygon([(x, 30), (x+60, 30), (x+30, 100)], fill=[(255, 80, 120), (255, 210, 60), (80, 200, 140), (80, 160, 255)][k % 4])  # bunting
+    d.line([0, 30, W, 30], fill=OL, width=4)
+    return im
+def pop_bg(W=1080, H=1920, c1=(230, 40, 120), c2=(255, 150, 40)):
+    """Bright CTA background: gradient with confetti."""
+    im = _grad(W, H, c1, c2); d = ImageDraw.Draw(im)
+    cols = [(255, 230, 80), (80, 220, 255), (255, 255, 255), (120, 255, 160)]
+    for k in range(70):
+        x = (k*137) % W; y = (k*263) % H; d.rectangle([x, y, x+16, y+28], fill=cols[k % 4])
+    return im
+def dubai_bg(W=1080, H=1920):
+    """Gulf city at dusk: orange-pink sky, skyline with lit windows, tall tower, palm trees, balcony rail."""
+    im = _grad(W, H, (255, 120, 80), (120, 50, 150)); d = ImageDraw.Draw(im)
+    d.ellipse([120, 360, 300, 540], fill=(255, 230, 120))
+    blds = [(0, 900, 150), (150, 760, 140), (290, 980, 120), (410, 600, 110), (520, 820, 150), (670, 700, 130), (800, 920, 140), (940, 780, 140)]
+    for x, top, w in blds:
+        d.rectangle([x, top, x+w, 1500], fill=(60, 40, 110), outline=(40, 25, 80), width=4)
+        for wy in range(top+30, 1480, 60):
+            for wx in range(x+18, x+w-20, 36): d.rectangle([wx, wy, wx+16, wy+26], fill=(255, 220, 110) if (wx*7+wy) % 3 else (90, 70, 150))
+    d.polygon([(860, 1500), (880, 260), (900, 140), (920, 260), (940, 1500)], fill=(80, 60, 140), outline=(255, 200, 120), width=4)   # tall tower
+    for px in (70, 1010):
+        d.line([px, 1500, px+10, 1100], fill=(110, 70, 40), width=22)
+        for a in range(-80, 100, 32): d.line([px+10, 1100, px+10+int(130*math.sin(math.radians(a))), 1100+int(60*math.cos(math.radians(a)))-40], fill=(40, 170, 90), width=18)
+    d.rectangle([0, 1440, W, H], fill=(70, 50, 90)); d.rectangle([0, 1440, W, 1470], fill=(200, 200, 220))
+    for x in range(0, W, 60): d.line([x, 1470, x, 1700], fill=(200, 200, 220), width=8)
+    return im
+def home_bg(W=1080, H=1920):
+    """Kerala home sit-out: tiled roof, green walls, pillars, plants, rangoli floor, flowers."""
+    im = _grad(W, H, (120, 210, 255), (200, 245, 255)); d = ImageDraw.Draw(im)
+    d.polygon([(0, 420), (W//2, 160), (W, 420)], fill=(200, 80, 50), outline=OL)
+    for y in range(220, 420, 36): d.line([(W//2 - (y-160)*2, y), (W//2 + (y-160)*2, y)], fill=(170, 60, 40), width=5)
+    d.rectangle([0, 420, W, 1450], fill=(120, 210, 160), outline=OL, width=6)
+    d.rectangle([380, 600, 700, 1450], fill=(150, 90, 50), outline=OL, width=6); d.rectangle([400, 620, 680, 1430], fill=(180, 110, 60))  # door
+    for x in (60, 960): d.rectangle([x, 420, x+60, 1450], fill=(255, 245, 225), outline=OL, width=5)
+    d.rectangle([150, 600, 330, 820], fill=(255, 220, 120), outline=OL, width=6); d.rectangle([750, 600, 930, 820], fill=(255, 220, 120), outline=OL, width=6)
+    d.rectangle([0, 1450, W, H], fill=(240, 120, 80))
+    cols = [(255, 230, 80), (255, 255, 255), (80, 200, 255), (255, 80, 160)]
+    for k, r in enumerate((260, 200, 140, 80)): d.ellipse([W//2-r, 1700-r//2, W//2+r, 1700+r//2], fill=cols[k], outline=OL, width=3)  # rangoli
+    for px in (140, 940):
+        d.rectangle([px-40, 1330, px+40, 1450], fill=(200, 100, 60), outline=OL, width=4)
+        for k in range(6): d.ellipse([px-70+k*24, 1240-(k % 2)*30, px-30+k*24, 1290-(k % 2)*30], fill=(60, 180, 90))
+        d.ellipse([px-14, 1230, px+14, 1258], fill=(255, 80, 120))
+    return im
+def night_shop_bg(W=1080, H=1920, lit=False):
+    """Shop front at night. lit=False: dull and dark, blank board (the 'before'). lit=True: glowing board, string lights, warm light spill (the 'after')."""
+    im = campus_bg(W, H).convert('RGB')
+    import numpy as np
+    a = np.asarray(im).astype('float32')
+    night = np.array([30, 34, 80], 'float32')
+    a = a*0.28 + night*0.5
+    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); d = ImageDraw.Draw(im)
+    d.ellipse([840, 130, 960, 250], fill=(250, 245, 210))
+    for sx, sy in ((120, 160), (300, 90), (520, 230), (700, 120), (420, 380), (980, 380)): d.ellipse([sx-5, sy-5, sx+5, sy+5], fill=(255, 255, 255))
+    if not lit:
+        d.rectangle([130, 500, 950, 640], fill=(70, 60, 60), outline=(20, 20, 30), width=6)       # blank, unlit board
+        return im
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.rounded_rectangle([90, 460, 990, 690], radius=40, fill=(255, 210, 80, 150))
+    g = g.filter(ImageFilter.GaussianBlur(40)); im = Image.alpha_composite(im.convert('RGBA'), g).convert('RGB'); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(255, 236, 150), outline=(255, 255, 255), width=6)    # lit board
+    d.polygon([(150, 1440), (930, 1440), (1080, 1920), (0, 1920)], fill=(120, 100, 70))         # light spill on ground
+    cols = [(255, 80, 120), (255, 210, 60), (80, 220, 140), (80, 170, 255), (255, 140, 40)]
+    for k, x in enumerate(range(160, 930, 60)): d.ellipse([x-11, 712, x+11, 738], fill=cols[k % 5])
+    return im
+def marquee(text, t, w=900, h=190, speed=260):
+    """LED scrolling board: black panel, glowing amber dot-matrix text moving right to left."""
+    from PIL import ImageFont
+    f = ImageFont.truetype('/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf', 120, layout_engine=ImageFont.Layout.RAQM)
+    bb = f.getbbox(text); tw = bb[2]-bb[0]
+    L = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle([0, 0, w-1, h-1], radius=18, fill=(12, 12, 16, 255), outline=(150, 150, 160, 255), width=8)
+    T = Image.new('RGBA', (w, h), (0, 0, 0, 0)); td = ImageDraw.Draw(T)
+    x = w - int((t*speed) % (tw + w))
+    td.text((x - bb[0], (h - (bb[3]-bb[1]))//2 - bb[1]), text, font=f, fill=(255, 170, 30, 255))
+    glow = T.filter(ImageFilter.GaussianBlur(7))
+    mask = Image.new('L', (w, h), 0); md = ImageDraw.Draw(mask)
+    for yy in range(14, h-10, 9):
+        for xx in range(14, w-10, 9): md.rectangle([xx, yy, xx+6, yy+6], fill=255)
+    dots = Image.new('RGBA', (w, h), (0, 0, 0, 0)); dots.paste(T, (0, 0), mask)
+    clip = Image.new('L', (w, h), 0); ImageDraw.Draw(clip).rounded_rectangle([10, 10, w-11, h-11], radius=12, fill=255)
+    for layer in (glow, dots):
+        a = layer.split()[3]; a = Image.composite(a, Image.new('L', (w, h), 0), clip); layer.putalpha(a)
+        L.alpha_composite(layer)
+    return L
+def _dim(im, k, tint):
+    import numpy as np
+    a = np.asarray(im.convert('RGB')).astype('float32')
+    return Image.fromarray(np.clip(a*k + np.array(tint, 'float32'), 0, 255).astype('uint8'))
+def building_bg(W=1080, H=1920, done=False):
+    """Roadside new building (flex printing): before = dull grey concrete under a grey sky with a bare board frame and brick pile; after = painted, bunting, red banner panel."""
+    im = _grad(W, H, (150, 160, 170), (215, 218, 222)) if not done else _grad(W, H, (70, 175, 255), (205, 240, 255)); d = ImageDraw.Draw(im)
+    wall, trim = ((176, 176, 170), (120, 120, 118)) if not done else ((255, 214, 90), (230, 80, 60))
+    d.rectangle([110, 420, 970, 1450], fill=wall, outline=OL, width=6)
+    d.rectangle([90, 400, 990, 470], fill=trim, outline=OL, width=6)                                  # roof edge
+    for x, w_ in ((170, 220), (430, 220), (690, 220)):                                                  # windows / shutters
+        d.rectangle([x, 800, x+w_, 1100], fill=(110, 110, 110) if not done else (120, 210, 255), outline=OL, width=5)
+        d.line([x+w_//2, 800, x+w_//2, 1100], fill=OL, width=4)
+    d.rectangle([430, 1130, 650, 1450], fill=(90, 90, 90) if not done else (200, 60, 90), outline=OL, width=6)  # door
+    if not done:
+        d.rectangle([130, 500, 950, 640], fill=(120, 118, 114), outline=OL, width=6)                  # empty frame
+        for k, (bx, by) in enumerate(((20, 1380), (110, 1350), (200, 1390), (60, 1310))): d.rectangle([bx, by, bx+90, by+44], fill=(150, 80, 60), outline=OL, width=3)   # bricks
+    else:
+        d.ellipse([820, 90, 1000, 270], fill=(255, 222, 70))
+        d.rectangle([130, 500, 950, 640], fill=(210, 36, 40), outline=(255, 255, 255), width=8)
+        cols = [(255, 80, 120), (255, 255, 255), (80, 200, 140), (80, 160, 255)]
+        for k, x in enumerate(range(30, W, 100)): d.polygon([(x, 650), (x+60, 650), (x+30, 730)], fill=cols[k % 4], outline=OL)
+        for bx, c in ((60, (255, 80, 120)), (990, (80, 170, 255))):
+            d.ellipse([bx-50, 960, bx+50, 1090], fill=c, outline=OL, width=4); d.line([bx, 1090, bx, 1450], fill=OL, width=4)
+    d.rectangle([0, 1450, W, H], fill=(120, 120, 124) if not done else (250, 200, 120))
+    for x in range(0, W, 160): d.rectangle([x+40, 1690, x+120, 1710], fill=(240, 240, 240))
+    return im if done else _dim(im, 0.5, (8, 10, 44))   # before = dull dusk
+def street_bg(W=1080, H=1920, lit=False):
+    """Night street (3D LED): navy sky, skyline, warm lit neighbour shops at the sides, our shop with a dark shutter. lit = glowing sign + light spill."""
+    im = _grad(W, H, (14, 18, 52), (60, 40, 100)); d = ImageDraw.Draw(im)
+    d.ellipse([60, 110, 190, 240], fill=(250, 245, 210))
+    import random; r = random.Random(7)
+    for x, top, w_ in ((0, 700, 120), (120, 620, 100), (880, 660, 110), (990, 740, 100), (560, 380, 100), (700, 450, 90)):
+        d.rectangle([x, top, x+w_, 1450], fill=(34, 30, 70))
+        for wy in range(top+30, 1400, 60):
+            for wx in range(x+14, x+w_-16, 34):
+                if r.random() < 0.55: d.rectangle([wx, wy, wx+14, wy+22], fill=(255, 214, 120))
+    d.rectangle([150, 560, 930, 1450], fill=(46, 44, 82), outline=(10, 10, 30), width=6)               # our shop
+    d.rectangle([220, 860, 860, 1440], fill=(70, 70, 92), outline=(10, 10, 30), width=5)                # rolling shutter
+    for y in range(870, 1440, 30): d.line([220, y, 860, y], fill=(52, 52, 74), width=4)
+    d.rectangle([0, 1450, W, H], fill=(40, 36, 62)); d.rectangle([0, 1450, W, 1480], fill=(90, 84, 120))
+    for x in range(0, W, 200): d.rectangle([x+60, 1700, x+160, 1716], fill=(150, 146, 170))
+    if not lit:
+        d.rectangle([130, 500, 950, 640], fill=(58, 54, 70), outline=(10, 10, 30), width=6)
+        return im
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.rounded_rectangle([80, 450, 1000, 700], radius=50, fill=(255, 210, 80, 170)); gd.polygon([(220, 870), (860, 870), (1080, 1920), (0, 1920)], fill=(255, 220, 130, 70))
+    g = g.filter(ImageFilter.GaussianBlur(46)); im = Image.alpha_composite(im.convert('RGBA'), g).convert('RGB'); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(255, 238, 150), outline=(255, 255, 255), width=6)
+    cols = [(255, 80, 120), (255, 210, 60), (80, 220, 140), (80, 170, 255), (255, 140, 40)]
+    for k, x in enumerate(range(160, 930, 60)): d.ellipse([x-11, 660, x+11, 686], fill=cols[k % 5])
+    return im
+def inside_bg(W=1080, H=1920, lit=False):
+    """Shop interior (LED scrolling board): teal wall, shelves of boxes, wooden counter, tiled floor, wall panel slot at the top. lit = bright and warm; unlit = dim and dull."""
+    im = _grad(W, H, (70, 170, 170), (150, 215, 200)); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(60, 60, 64), outline=OL, width=6)                           # wall panel
+    cols = [(255, 120, 150), (255, 210, 70), (90, 200, 255), (160, 120, 255), (120, 220, 120)]
+    for sy in (760, 960, 1160):                                                                          # shelves
+        d.rectangle([40, sy+110, 300, sy+128], fill=(130, 80, 45), outline=OL, width=3); d.rectangle([780, sy+110, 1040, sy+128], fill=(130, 80, 45), outline=OL, width=3)
+        for k in range(5):
+            d.rectangle([52+k*50, sy+30, 92+k*50, sy+110], fill=cols[(k+sy//200) % 5], outline=OL, width=3)
+            d.rectangle([792+k*50, sy+30, 832+k*50, sy+110], fill=cols[(k+2+sy//200) % 5], outline=OL, width=3)
+    for lx in (270, 540, 810):                                                                           # ceiling lamps
+        d.line([lx, 0, lx, 130], fill=OL, width=4); d.polygon([(lx-60, 190), (lx+60, 190), (lx+30, 130), (lx-30, 130)], fill=(255, 240, 180), outline=OL)
+    d.rectangle([0, 1440, W, H], fill=(235, 225, 205))
+    for k, x in enumerate(range(0, W, 120)):
+        for j, y in enumerate(range(1440, H, 120)):
+            if (k+j) % 2: d.rectangle([x, y, x+120, y+120], fill=(205, 190, 165))
+    d.rounded_rectangle([0, 1380, W, 1470], radius=10, fill=(150, 95, 55), outline=OL, width=6)         # counter top
+    if not lit: return _dim(im, 0.5, (8, 10, 40))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    for lx in (270, 540, 810): gd.ellipse([lx-180, 120, lx+180, 560], fill=(255, 230, 150, 90))
+    g = g.filter(ImageFilter.GaussianBlur(50)); return Image.alpha_composite(im.convert('RGBA'), g).convert('RGB')
+def playground_bg(W=1080, H=1920, lit=False):
+    """Village playground (jersey): sky, stands with colourful crowd, goalposts, green field, banner panel. lit = sunny and bright; unlit = overcast and dull."""
+    im = _grad(W, H, (90, 190, 255), (210, 240, 255)) if lit else _grad(W, H, (150, 160, 175), (205, 210, 215)); d = ImageDraw.Draw(im)
+    if lit: d.ellipse([60, 90, 240, 270], fill=(255, 222, 70))
+    d.rectangle([0, 700, W, 1000], fill=(150, 150, 160), outline=OL, width=5)                          # stands
+    cols = [(255, 80, 120), (255, 210, 60), (80, 200, 255), (120, 220, 120), (255, 140, 40)]
+    for k, x in enumerate(range(10, W, 70)):
+        for j, y in enumerate((730, 810, 890)): d.ellipse([x, y, x+56, y+56], fill=cols[(k+j) % 5], outline=OL, width=3)
+    d.rectangle([130, 500, 950, 640], fill=(210, 36, 40) if lit else (110, 110, 112), outline=(255, 255, 255) if lit else OL, width=8)   # banner panel
+    d.rectangle([0, 1000, W, H], fill=(60, 180, 90) if lit else (90, 130, 100))
+    for k in range(0, 8): d.rectangle([0, 1000+k*120, W, 1060+k*120], fill=(50, 165, 80) if lit else (80, 120, 92))
+    d.rectangle([300, 1060, 780, 1064], fill=(255, 255, 255)); d.rectangle([300, 1060, 304, 1250], fill=(255, 255, 255)); d.rectangle([776, 1060, 780, 1250], fill=(255, 255, 255))   # goal
+    return im
+def studio_bg(W=1080, H=1920, lit=False):
+    """Design studio (logo): pastel wall, easel with colour swatches, desk with monitor. lit = colourful and bright; unlit = grey and dim."""
+    im = _grad(W, H, (255, 205, 225), (255, 240, 200)) if lit else _grad(W, H, (130, 135, 150), (170, 172, 180)); d = ImageDraw.Draw(im)
+    d.rectangle([130, 500, 950, 640], fill=(60, 60, 64) if not lit else (255, 255, 255), outline=OL, width=6)  # wall frame
+    d.polygon([(720, 1400), (790, 760), (860, 1400)], outline=OL, fill=None); d.rectangle([640, 760, 940, 1080], fill=(250, 250, 250), outline=OL, width=6)  # easel
+    cols = [(255, 80, 120), (255, 210, 60), (80, 200, 255), (120, 220, 120), (160, 120, 255), (255, 140, 40)]
+    for k, c in enumerate(cols): d.ellipse([60+k*60, 1010, 110+k*60, 1060], fill=c if lit else (120, 120, 125), outline=OL, width=3)   # swatches
+    if lit: d.ellipse([720, 830, 860, 970], fill=(255, 90, 140), outline=OL, width=5)
+    d.rectangle([0, 1440, W, H], fill=(190, 150, 110)); d.rounded_rectangle([40, 1300, 330, 1440], radius=10, fill=(70, 80, 110), outline=OL, width=6)
+    d.rectangle([60, 1318, 310, 1420], fill=(120, 230, 255) if lit else (90, 100, 110))
+    return im if lit else _dim(im, 0.8, (0, 0, 12))
