@@ -106,7 +106,7 @@ def render(spec,out):
     tmp=out+'.frames.mp4'
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18',tmp],stdin=subprocess.PIPE)
     total=0
-    for sc in spec['scenes']:
+    for si,sc in enumerate(spec['scenes']):
         kb=None
         if sc.get('img'):  # 3D still with a slow Ken Burns zoom (z0 -> z1), cover-cropped to 9:16
             src=Image.open(sc['img']).convert('RGB'); s0=max(W/src.width,H/src.height)*1.0
@@ -141,7 +141,8 @@ def render(spec,out):
                     im2=im2.copy(); al=im2.split()[3].point(lambda v,a=a:int(v*a)); im2.putalpha(al)
                 fr.alpha_composite(im2,(int(x),int(y)))
             # scene fade in/out
-            fa=min(1,i/6,(n-1-i)/6) if sc.get('fade',True) else 1
+            # never fade in the very first scene: Instagram's default cover is frame 0, so it must show the hook
+            fa=(min(1,(n-1-i)/6) if si==0 else min(1,i/6,(n-1-i)/6)) if sc.get('fade',True) else 1
             img=fr.convert('RGB')
             if fa<1: img=Image.blend(Image.new('RGB',(W,H),(0,0,0) if sc.get('bg')=='red' else (255,255,255)),img,max(0,fa)*0.6+0.4)
             p.stdin.write(img.tobytes())
