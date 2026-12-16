@@ -48,7 +48,8 @@ post_input() {
       ffmpeg -loglevel error -y -i "$OUT" -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac "${OUT%.mp4}_sa.mp4" && mv "${OUT%.mp4}_sa.mp4" "$OUT"; fi
     ffmpeg -loglevel error -y -i "$OUT" -i assets/endcard_5percent.mp4 -filter_complex "[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]fps=30,format=yuv420p,setsar=1[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 20 -c:a aac -b:a 160k "${OUT%.mp4}_ec.mp4" && mv "${OUT%.mp4}_ec.mp4" "$OUT"
     dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1); [ "$dur" -le 60 ] && echo "STORY_URL=$RAW/$OUT"
-    echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
+    ffmpeg -loglevel error -y -ss $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VID" | awk '{printf "%.2f", $1*0.35}') -i "$OUT" -frames:v 1 -q:v 3 "${OUT%.mp4}_cover.jpg" && echo "COVER_URL=$RAW/${OUT%.mp4}_cover.jpg" && COV=" ${OUT%.mp4}_cover.jpg"
+    echo "KIND=input_video"; echo "SOURCE=$VID"; echo "FILES=$OUT$COV"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=WRITE_ONE"; echo "MARK=video:$n"
 }
 caption() { python3 - "$TOPIC" "$STATE/tags.txt" "$D" "$SLOT" <<'PY'
 import json,sys,datetime,os
@@ -96,4 +97,6 @@ else
   mkspec; python3 engine/reel.py $SPEC $OUT
 fi
 caption > ${OUT%.mp4}.caption.txt
+# unique cover per Reel (never the same preview twice): pass COVER_URL as cover_url to create_video_post
+python3 engine/cover.py $OUT queue/$TOPIC.json ${OUT%.mp4}_cover.jpg ${COVER_AT:-2.6} >/dev/null && FILES="$FILES ${OUT%.mp4}_cover.jpg" && echo "COVER_URL=$RAW/${OUT%.mp4}_cover.jpg"
 echo "KIND=text_reel"; echo "GENERATED=1"; echo "FILES=$FILES ${OUT%.mp4}.caption.txt"; echo "URLS=$RAW/$OUT"; echo "CAPTION_FILE=${OUT%.mp4}.caption.txt"; echo "MARK=reel:$D:$TOPIC:$SLOT"; echo "STORY_URL=$RAW/$OUT"
