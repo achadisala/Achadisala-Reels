@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://achadisala.github.io/Achadisala-Reels/sitemap.xml
