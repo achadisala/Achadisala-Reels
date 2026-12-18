@@ -58,7 +58,7 @@ try: tags=[l.split()[0] for l in open(sys.argv[2],encoding='utf-8') if l.strip()
 except OSError: tags=[]
 ment=''
 if tags:
-    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*3+['morning','noon','evening'].index(sys.argv[4]))*4
+    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*3+{'morning':0,'noon':1,'evening':2}.get(sys.argv[4],3))*4
     ment='\n\n'+' '.join(tags[(k+i)%len(tags)] for i in range(min(4,len(tags))))
 kw=json.load(open(os.path.join('engine','keywords.json'),encoding='utf-8'))
 key=t.get('keywords') or next((v for k,v in kw.items() if k!='_default' and k in sys.argv[1]),kw['_default'])
