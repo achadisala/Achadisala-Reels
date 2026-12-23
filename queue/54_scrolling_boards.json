@@ -1,0 +1,44 @@
+{
+ "title": "സ്ക്രോളിംഗ് ബോർഡ്",
+ "hook": [
+  "റോഡിൽ നിറയെ ആളുകൾ,",
+  "കടയിൽ ആരുമില്ല!"
+ ],
+ "problem": [
+  "ഓഫർ പേപ്പറിൽ എഴുതി",
+  "ചില്ലിൽ ഒട്ടിച്ചു...",
+  "രാത്രി ആയാൽ",
+  "ആരും കാണില്ല!"
+ ],
+ "punch": [
+  "ഇനി സ്ക്രോളിംഗ് ബോർഡ്!",
+  "ഓഫർ",
+  "ഓടി നടക്കും!",
+  "കടയുടെ പേരും ഓഫറും വെളിച്ചത്തിൽ തെളിയും"
+ ],
+ "cta_title": "സ്ക്രോളിംഗ് ബോർഡ്",
+ "cta_sub": "ഓടുന്ന അക്ഷരങ്ങളിൽ നിങ്ങളുടെ പേര്",
+ "chips": [
+  "കടകൾ",
+  "ഹോട്ടലുകൾ",
+  "മെഡിക്കൽ സ്റ്റോർ"
+ ],
+ "share": "കട നടത്തുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ",
+ "vo": [
+  "റോഡിൽ നിറയെ ആളുകൾ, പക്ഷേ കടയിൽ ആരുമില്ലേ?",
+  "ഓഫർ പേപ്പറിൽ എഴുതി ചില്ലിൽ ഒട്ടിച്ചു. രാത്രി ആയാൽ ആര് കാണാൻ?",
+  "വിഷമിക്കേണ്ട! അച്ചടിശാലയിൽ സ്ക്രോളിംഗ് ബോർഡ് റെഡി. കടയുടെ പേരും ഓഫറും ഇനി ഓടി നടക്കും!",
+  "ഈ വീഡിയോ കട നടത്തുന്ന കൂട്ടുകാരന് ഷെയർ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താൽ അഞ്ച് ശതമാനം ഓഫ്!",
+  "സ്ക്രോളിംഗ് ബോർഡ്, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
+ ],
+ "caption": "റോഡിൽ നിറയെ ആളുകൾ, പക്ഷേ കടയിലേക്ക് ആരും നോക്കുന്നില്ലേ? സ്ക്രോളിംഗ് ബോർഡ് ഉണ്ടോ? 👀\nഓഫർ പേപ്പറിൽ എഴുതി ചില്ലിൽ ഒട്ടിച്ചാൽ രാത്രിയിൽ ആരും കാണില്ല 😟\nഅച്ചടിശാലയിൽ നിങ്ങളുടെ കടയുടെ പേരും ഓഫറും തെളിഞ്ഞു നീങ്ങുന്ന സ്ക്രോളിംഗ് ബോർഡ് തയ്യാറാക്കാം ✨\nScrolling boards for shops, hotels and medical stores in Parippally, Kollam, Kerala.\n👉 കട നടത്തുന്ന ആ കൂട്ടുകാരന് Share ചെയ്യൂ!",
+ "keywords": "Scrolling board Parippally, Kollam | scrolling display board for shops | shop name board Kollam | printing press Parippally | സ്ക്രോളിംഗ് ബോർഡ് പാരിപ്പള്ളി",
+ "tags": "#scrollingboard #shopboard",
+ "character": "middle-aged medical store owner, man about 45, striped shirt, reading glasses",
+ "scene_a": "outside his small Kerala medical store at dusk, a plain blank sheet of paper taped on the glass, people walking past without looking, looking at the camera worried",
+ "scene_b": "happy, beside a glowing scrolling display board with abstract light dots, thumbs up, inside a bright friendly Kerala printing shop",
+ "bg_2d": [
+  "night_shop",
+  "glow_shop"
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "title": "സ്ക്രോളിംഗ് ബോർഡ്",
+ "scenes": [
+  {
+   "bg": "night_shop",
+   "dur": 4.2,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "worried",
+     "pose": "head",
+     "x": 290,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.2,
+     "talk_to": 2.2,
+     "props": [
+      "sweat"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "റോഡിൽ നിറയെ ആളുകൾ,"
+     ],
+     "tail": 0.5,
+     "y": 380,
+     "at": 0.0,
+     "anim": "pop"
+    },
+    {
+     "text": "കടയിൽ ആരുമില്ല!",
+     "size": 104,
+     "color": "gold",
+     "y": 1600,
+     "at": 0.0,
+     "anim": "none"
+    }
+   ]
+  },
+  {
+   "bg": "night_shop",
+   "dur": 5.0,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "sad",
+     "pose": "down",
+     "x": 290,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.3,
+     "talk_to": 2.6,
+     "props": [
+      "cloud"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "ഓഫർ പേപ്പറിൽ എഴുതി",
+      "ചില്ലിൽ ഒട്ടിച്ചു..."
+     ],
+     "tail": 0.5,
+     "y": 380,
+     "at": 0.3,
+     "anim": "pop"
+    },
+    {
+     "text": "രാത്രി ആയാൽ",
+     "size": 70,
+     "color": "white",
+     "y": 1530,
+     "at": 2.0,
+     "anim": "up"
+    },
+    {
+     "text": "ആരും കാണില്ല!",
+     "size": 90,
+     "color": "gold",
+     "y": 1680,
+     "at": 2.8,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "glow_shop",
+   "dur": 5.0,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "shock",
+     "pose": "down",
+     "x": 20,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0,
+     "talk_to": 0,
+     "props": []
+    },
+    {
+     "type": "char",
+     "who": "woman",
+     "expr": "idea",
+     "pose": "idea",
+     "x": 560,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.8,
+     "talk_to": 3.0,
+     "props": [
+      "bulb"
+     ],
+     "slide": 600
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "ഇനി സ്ക്രോളിംഗ് ബോർഡ്!"
+     ],
+     "tail": 0.75,
+     "y": 380,
+     "at": 0.8,
+     "anim": "pop"
+    },
+    {
+     "text": "ഓഫർ ഓടി നടക്കും!",
+     "size": 100,
+     "color": "gold",
+     "y": 1550,
+     "at": 1.8,
+     "anim": "pop"
+    },
+    {
+     "text": "കടയുടെ പേരും ഓഫറും വെളിച്ചത്തിൽ തെളിയും",
+     "size": 52,
+     "color": "white",
+     "y": 1720,
+     "at": 3.0,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "bg": "glow_shop",
+   "dur": 3.6,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "happy",
+     "pose": "up",
+     "x": 20,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.3,
+     "talk_to": 2.0,
+     "props": [
+      "sparkle"
+     ]
+    },
+    {
+     "type": "char",
+     "who": "woman",
+     "expr": "happy",
+     "pose": "wave",
+     "x": 560,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0,
+     "talk_to": 0,
+     "props": [
+      "sparkle"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "നേരെ അച്ചടിശാലയിലേക്ക്!"
+     ],
+     "tail": 0.3,
+     "y": 380,
+     "at": 0.3,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 84,
+     "color": "gold",
+     "y": 1610,
+     "at": 1.0,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 9.0,
+   "fade": false,
+   "elements": [
+    {
+     "text": "സ്ക്രോളിംഗ് ബോർഡ്",
+     "size": 104,
+     "color": "red",
+     "y": 220,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "ഓടുന്ന അക്ഷരങ്ങളിൽ നിങ്ങളുടെ പേര്",
+     "size": 62,
+     "color": "dark",
+     "y": 350,
+     "at": 0.6
+    },
+    {
+     "text": "കടകൾ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 520,
+     "at": 1.1
+    },
+    {
+     "text": "ഹോട്ടലുകൾ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 665,
+     "at": 1.4000000000000001
+    },
+    {
+     "text": "മെഡിക്കൽ സ്റ്റോർ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 810,
+     "at": 1.7000000000000002
+    },
+    {
+     "type": "box",
+     "title": "അച്ചടിശാല",
+     "sub": "പാരിപ്പള്ളി",
+     "w": 990,
+     "h": 430,
+     "y": 1150,
+     "at": 2.4,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 80,
+     "color": "red",
+     "y": 1500,
+     "at": 3.4,
+     "anim": "pop"
+    },
+    {
+     "text": "94464 45151",
+     "size": 76,
+     "color": "dark",
+     "pill": "gold",
+     "shadow": false,
+     "y": 1720,
+     "at": 4.2,
+     "anim": "pop"
+    }
+   ]
+  }
+ ]
+}
