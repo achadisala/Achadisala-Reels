@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepare the Reel for one slot (morning, noon or evening). REELS ONLY: never posters, image posts or carousels.
+# Prepare the Reel for one slot (morning, noon, evening or night). REELS ONLY: never posters, image posts or carousels.
 # Order (owner's rule, 13 Dec 2026): 1) the oldest not-yet-posted video Deepu uploaded to the Input folder;
 # 2) if there is none (or every one is skipped with SKIP_VIDEO), a freshly auto-made 2D cartoon Reel with Malayalam
 # voice-over on a topic not posted today: big hook text in the first second -> problem -> solution -> Achadisala end card.
@@ -58,7 +58,8 @@ try: tags=[l.split()[0] for l in open(sys.argv[2],encoding='utf-8') if l.strip()
 except OSError: tags=[]
 ment=''
 if tags:
-    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*3+['morning','noon','evening'].index(sys.argv[4]))*4
+    S=['morning','noon','evening','night']
+    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*len(S)+(S.index(sys.argv[4]) if sys.argv[4] in S else 0))*4
     ment='\n\n'+' '.join(tags[(k+i)%len(tags)] for i in range(min(4,len(tags))))
 kw=json.load(open(os.path.join('engine','keywords.json'),encoding='utf-8'))
 key=t.get('keywords') or next((v for k,v in kw.items() if k!='_default' and k in sys.argv[1]),kw['_default'])
