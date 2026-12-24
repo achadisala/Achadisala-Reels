@@ -37,7 +37,24 @@ label|പ്രോഡക്ട് ലേബൽ പ്രിന്റിംഗ്
 discount_card|ഡിസ്കൗണ്ട് കാർഡ്|discount card printing|#discountcard|കട നടത്തുന്ന
 video_ad|വീഡിയോ പരസ്യം|video advertisement|#videoads|സ്വയം പരസ്യം എടുക്കുന്ന
 memento|മൊമെന്റോ • ട്രോഫി|memento and trophy|#memento|എപ്പോഴും ജയിക്കുന്ന
-diary|ഡയറി പ്രിന്റിംഗ്|diary printing|#diary2027|കണക്ക് മറക്കുന്ന'''.splitlines()}
+diary|ഡയറി പ്രിന്റിംഗ്|diary printing|#diary2027|കണക്ക് മറക്കുന്ന
+photo_restore|പഴയ ഫോട്ടോ റിസ്റ്റോർ|old photo restoration|#photorestoration|പഴയ ആൽബം സൂക്ഷിക്കുന്ന
+vinyl_print|വിനൈൽ പ്രിന്റിംഗ്|vinyl printing|#vinylprinting|സ്വന്തം വണ്ടി പൊന്നുപോലെ നോക്കുന്ന
+utsavam_flex|ഉത്സവ ഫ്ലെക്സ്|utsavam flex printing|#utsavam|ഉത്സവ കമ്മിറ്റിയിലെ
+interactive_brochure|ഇന്ററാക്ടീവ് ബ്രോഷർ|interactive digital brochure|#digitalbrochure|ബിസിനസ് നടത്തുന്ന
+acp_sheet|ACP ഷീറ്റ് പ്രിന്റിംഗ് • ബോർഡ്|ACP sheet printing|#acpboard|പുതിയ കട തുടങ്ങുന്ന
+offset_print|ഓഫ്സെറ്റ് പ്രിന്റിംഗ്|offset printing|#offsetprinting|എല്ലാം വീട്ടിൽ പ്രിന്റ് ചെയ്യുന്ന
+nonwoven_bag|നോൺ വൂവൻ ബാഗ് പ്രിന്റിംഗ്|non woven bag printing|#nonwovenbags|കട നടത്തുന്ന
+interactive_notice|ഇന്ററാക്ടീവ് ഉത്സവ നോട്ടീസ്|interactive utsavam notice|#utsavanotice|ഉത്സവ കമ്മിറ്റിയിലെ
+uv_print|UV പ്രിന്റിംഗ്|UV printing|#uvprinting|പുതിയ ഓഫീസ് തുടങ്ങിയ
+photo_color|പഴയ ഫോട്ടോ കളറിംഗ്|old photo colouring|#photocoloring|പഴയ ഫോട്ടോ സൂക്ഷിക്കുന്ന
+thermocol|തെർമോകോൾ കട്ടിംഗ്|thermocol cutting|#thermocolcutting|സ്റ്റേജ് ഡെക്കറേഷൻ ചെയ്യുന്ന
+screen_print|സ്ക്രീൻ പ്രിന്റിംഗ്|screen printing|#screenprinting|കട നടത്തുന്ന
+utsavam_badge|ഉത്സവ ബാഡ്ജ്|utsavam badge printing|#utsavambadge|ഉത്സവ കമ്മിറ്റിയിലെ
+cloth_print|ക്ലോത്ത് പ്രിന്റിംഗ്|cloth printing|#clothprinting|കല്യാണത്തിന് ഒരുങ്ങുന്ന
+photo_retouch|ഫോട്ടോ റീടച്ച്|photo retouching|#photoretouching|ഫോട്ടോ എപ്പോഴും കുളമാക്കുന്ന
+foam_sheet|ഫോം ഷീറ്റ് പ്രിന്റിംഗ്|foam sheet printing|#foamboard|എക്സിബിഷന് ഒരുങ്ങുന്ന
+shirt_print|ഷർട്ട് പ്രിന്റിംഗ് • യൂണിഫോം|shirt printing|#shirtprinting|ഹോട്ടൽ നടത്തുന്ന'''.splitlines()}
 A1 = [('worried', 'head', ['sweat']), ('shock', 'hips', []), ('sad', 'down', ['cloud']), ('worried', 'hips', ['sweat']), ('shock', 'head', [])]
 A2 = [('angry', 'point', []), ('happy', 'point', []), ('shock', 'up', []), ('angry', 'hips', []), ('happy', 'hips', [])]
 B1 = [('happy', 'up', ['sparkle']), ('idea', 'idea', ['bulb']), ('happy', 'wave', []), ('happy', 'hips', ['sparkle'])]
