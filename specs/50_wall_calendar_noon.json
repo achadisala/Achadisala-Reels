@@ -1,0 +1,308 @@
+{
+ "title": "2027 വാൾ കലണ്ടർ",
+ "scenes": [
+  {
+   "bg": "room",
+   "dur": 4.2,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "worried",
+     "pose": "head",
+     "x": 290,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.2,
+     "talk_to": 2.2,
+     "props": [
+      "sweat"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "കസ്റ്റമറുടെ ചുവരിൽ"
+     ],
+     "tail": 0.5,
+     "y": 380,
+     "at": 0.0,
+     "anim": "pop"
+    },
+    {
+     "text": "മറ്റേ കടയുടെ കലണ്ടർ!",
+     "size": 104,
+     "color": "gold",
+     "y": 1600,
+     "at": 0.0,
+     "anim": "none"
+    }
+   ]
+  },
+  {
+   "bg": "room",
+   "dur": 5.0,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "sad",
+     "pose": "down",
+     "x": 290,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.3,
+     "talk_to": 2.6,
+     "props": [
+      "cloud"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "കഴിഞ്ഞ വർഷം വിചാരിച്ചു:",
+      "\"കലണ്ടർ പിന്നെ അടിക്കാം\""
+     ],
+     "tail": 0.5,
+     "y": 380,
+     "at": 0.3,
+     "anim": "pop"
+    },
+    {
+     "text": "ആ ചുവരിൽ പിന്നെ",
+     "size": 70,
+     "color": "white",
+     "y": 1530,
+     "at": 2.0,
+     "anim": "up"
+    },
+    {
+     "text": "വേറെ കടയുടെ പേര്!",
+     "size": 90,
+     "color": "gold",
+     "y": 1680,
+     "at": 2.8,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "dur": 5.0,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "shock",
+     "pose": "down",
+     "x": 20,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0,
+     "talk_to": 0,
+     "props": []
+    },
+    {
+     "type": "char",
+     "who": "woman",
+     "expr": "idea",
+     "pose": "idea",
+     "x": 560,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.8,
+     "talk_to": 3.0,
+     "props": [
+      "bulb"
+     ],
+     "slide": 600
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "2027 കലണ്ടർ അടിക്കാം!"
+     ],
+     "tail": 0.75,
+     "y": 380,
+     "at": 0.8,
+     "anim": "pop"
+    },
+    {
+     "text": "നിങ്ങളുടെ കടയുടെ പേര്!",
+     "size": 100,
+     "color": "gold",
+     "y": 1550,
+     "at": 1.8,
+     "anim": "pop"
+    },
+    {
+     "text": "ഓരോ വീട്ടിലും, വർഷം മുഴുവൻ.",
+     "size": 52,
+     "color": "white",
+     "y": 1720,
+     "at": 3.0,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "dur": 3.6,
+   "elements": [
+    {
+     "type": "char",
+     "who": "man",
+     "expr": "happy",
+     "pose": "up",
+     "x": 20,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0.3,
+     "talk_to": 2.0,
+     "props": [
+      "sparkle"
+     ]
+    },
+    {
+     "type": "char",
+     "who": "woman",
+     "expr": "happy",
+     "pose": "wave",
+     "x": 560,
+     "y": 1050,
+     "at": 0,
+     "anim": "none",
+     "talk_from": 0,
+     "talk_to": 0,
+     "props": [
+      "sparkle"
+     ]
+    },
+    {
+     "type": "counter",
+     "y": 1610,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "type": "bubble",
+     "lines": [
+      "നേരെ അച്ചടിശാലയിലേക്ക്!"
+     ],
+     "tail": 0.3,
+     "y": 380,
+     "at": 0.3,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 84,
+     "color": "gold",
+     "y": 1610,
+     "at": 1.0,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 9.0,
+   "fade": false,
+   "elements": [
+    {
+     "text": "വാൾ കലണ്ടർ 2027",
+     "size": 104,
+     "color": "red",
+     "y": 220,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "കട • സ്ഥാപനം • ക്ലബ്ബ് • ക്ഷേത്രം • പള്ളി",
+     "size": 62,
+     "color": "dark",
+     "y": 350,
+     "at": 0.6
+    },
+    {
+     "text": "ഡിസൈൻ & പ്രിന്റിംഗ്",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 520,
+     "at": 1.1
+    },
+    {
+     "text": "പേരും ലോഗോയും",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 665,
+     "at": 1.4000000000000001
+    },
+    {
+     "text": "ന്യൂ ഇയർ സമ്മാനം",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 810,
+     "at": 1.7000000000000002
+    },
+    {
+     "type": "box",
+     "title": "അച്ചടിശാല",
+     "sub": "പാരിപ്പള്ളി",
+     "w": 990,
+     "h": 430,
+     "y": 1150,
+     "at": 2.4,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 80,
+     "color": "red",
+     "y": 1500,
+     "at": 3.4,
+     "anim": "pop"
+    },
+    {
+     "text": "94464 45151",
+     "size": 76,
+     "color": "dark",
+     "pill": "gold",
+     "shadow": false,
+     "y": 1720,
+     "at": 4.2,
+     "anim": "pop"
+    }
+   ]
+  }
+ ]
+}
