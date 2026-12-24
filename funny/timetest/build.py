@@ -3,7 +3,7 @@ Usage: python3 build.py [slot-prefix]   e.g. "2026-12-24 16"; no argument = ever
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); ENG = H + '/../engine/funny_reel.py'
-RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-cjbfml/funny/timetest/'
+RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-iub4tr/funny/timetest/'
 DI = {'T': 'തിരുവനന്തപുരം', 'R': 'തൃശ്ശൂർ', 'K': 'കോഴിക്കോട്', 'P': 'പാലക്കാട്'}
 BG = dict(night=('night_shop', 'glow_shop'), street=('street_dark', 'street_glow'), inside=('inside_dim', 'inside_lit'), studio=('studio_dull', 'studio_lit'),
           build=('build_dull', 'build_done'), play=('play_dull', 'play_lit'), room=('room', 'home'), campus=('campus', 'shop'))
@@ -58,9 +58,12 @@ def entry(i, r):
         a=dict(bg=BG[r[3]][0], chars=[ch(r[4][0], A1[i % 5], True), ch(r[4][1], A2[(i + i // 5) % 5], False)]),
         b=dict(bg=BG[r[3]][1], chars=[ch(r[4][0], B1[i % 4], False), ch(r[4][1], B2[(i + i // 4) % 4], True)]))
     foot = '📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം'
-    cap = (f'{r[5]} {r[6]} 😂\n{r[7]}\n\n{r[10]}\n\n{svc} വേണോ? {r[12]}\n👉 {who} ആ കൂട്ടുകാരന് ഈ {di[0]} ഡയലോഗ് Share ചെയ്യൂ!\n\n'
-           f'🔎 {en} Parippally | {en} Kollam | printing press Parippally | {svc} പാരിപ്പള്ളി\n\n🎁 Follow ചെയ്താൽ 5% OFF\n{foot}\n\n'
-           f'#malayalamcomedy {tag} #achadisala #parippally #kollam')
+    EN = en[0].upper() + en[1:]
+    # search: Instagram matches typed words with the caption, so service + place (Malayalam and English) sit in line 1 and in one plain sentence
+    cap = (f'{r[5]} {r[6]} 😂 {svc} | {EN} Parippally\n\n{r[7]}\n\n{r[10]}\n\n{svc} വേണോ? {r[12]}\n'
+           f'👉 {who} ആ കൂട്ടുകാരന് ഈ {di[0]} ഡയലോഗ് Share ചെയ്യൂ!\n\n'
+           f'🔎 മലയാളം കോമഡി റീൽ | {di[0]} സ്ലാങ്. {EN} in Parippally, Kollam, Kerala. {svc} പാരിപ്പള്ളി, കൊല്ലം. Printing press Parippally near Chathannoor, Kalluvathukkal and Varkala.\n\n'
+           f'🎁 Follow ചെയ്താൽ 5% OFF\n{foot}\n\n#malayalamcomedy {tag} #achadisala #parippally #kollam')
     fb = (f'{r[7]} 😂\n{who} ആ കൂട്ടുകാരനെ ഇവിടെ tag ചെയ്യൂ 👇\n\nനിങ്ങൾക്കും ഇങ്ങനെ പറ്റിയിട്ടുണ്ടോ? കമന്റ് ചെയ്യൂ 😄\n\n{r[10]}\n'
           f'{svc} ({en}) പാരിപ്പള്ളിയിലെ അച്ചടിശാലയിൽ (Parippally, Kollam).\n\n🎁 Page Like ചെയ്താൽ 5% OFF\n{foot}\n📸 Instagram: instagram.com/achadisala\n\n'
           f'#Achadisala #Parippally #{en.title().replace(" ", "").replace("-", "")}')
@@ -83,6 +86,7 @@ def render(name, spec):
 
 if __name__ == '__main__':
     es = [x for x in (entry(i, r) for i, r in enumerate(rows)) if x[2]['date'] >= '2026-12-25']   # 24 Dec used the older look (out/)
+    es.sort(key=lambda x: (x[2]['date'], x[2]['hour']))
     json.dump([e for _, _, e in es], open(H + '/manifest.json', 'w'), ensure_ascii=False, indent=1)
     pre = sys.argv[1].replace(' ', '_') if len(sys.argv) > 1 else ''
     with ThreadPoolExecutor(4) as x: list(x.map(lambda e: render(e[0], e[1]), [e for e in es if e[0].startswith(pre)]))
