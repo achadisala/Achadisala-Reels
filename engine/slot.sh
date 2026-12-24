@@ -92,6 +92,8 @@ if [ -n "$VO_JSON" ]; then
   python3 engine/mix_vo.py --starts $SPEC $VJ
   if python3 engine/mix_vo.py $VJ $OUT ${OUT%.mp4}_vo.mp4 >/dev/null; then mv ${OUT%.mp4}_vo.mp4 $OUT; echo "VOICE_OVER=1"; else echo "VO_FAILED=1"; fi
   FILES="$OUT $VJ"; [ -n "$IMG_A" ] && FILES="$FILES reels/img/${D}_${SLOT}_a.jpg reels/img/${D}_${SLOT}_b.jpg"
+elif [ -z "$IMG_A" ] && [ -f funny/engine/funny_reel.py ]; then   # 2D without voice: the fast hook opening (24 Dec 2026, viewers skipped the still 4 s opening)
+  WK=$(mktemp -d); python3 engine/make_hook_spec.py queue/$TOPIC.json $WK && python3 funny/engine/funny_reel.py $WK $OUT; echo "STYLE=2d_hook"; COVER_AT=${COVER_AT:-1.2}
 else
   mkspec; python3 engine/reel.py $SPEC $OUT
 fi

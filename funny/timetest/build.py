@@ -3,7 +3,7 @@ Usage: python3 build.py [slot-prefix]   e.g. "2026-12-24 16"; no argument = ever
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); ENG = H + '/../engine/funny_reel.py'
-RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-iub4tr/funny/timetest/'
+RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-cjbfml/funny/timetest/'
 DI = {'T': 'തിരുവനന്തപുരം', 'R': 'തൃശ്ശൂർ', 'K': 'കോഴിക്കോട്', 'P': 'പാലക്കാട്'}
 BG = dict(night=('night_shop', 'glow_shop'), street=('street_dark', 'street_glow'), inside=('inside_dim', 'inside_lit'), studio=('studio_dull', 'studio_lit'),
           build=('build_dull', 'build_done'), play=('play_dull', 'play_lit'), room=('room', 'home'), campus=('campus', 'shop'))
@@ -43,6 +43,7 @@ A2 = [('angry', 'point', []), ('happy', 'point', []), ('shock', 'up', []), ('ang
 B1 = [('happy', 'up', ['sparkle']), ('idea', 'idea', ['bulb']), ('happy', 'wave', []), ('happy', 'hips', ['sparkle'])]
 B2 = [('happy', 'wave', []), ('happy', 'up', ['sparkle']), ('idea', 'point', ['bulb']), ('happy', 'point', [])]
 rows = [[c.strip() for c in l.rstrip('\n').split('|')] for l in open(H + '/jokes.txt', encoding='utf-8') if not l.startswith('#')]
+PROPS = {l.split('|')[0]: [c.strip() for c in l.rstrip('\n').split('|')[1:]] for l in open(H + '/props.txt', encoding='utf-8') if not l.startswith('#')}
 W = {'m': 'man', 'w': 'woman'}
 
 def ch(who, e, talk): return dict(who=W[who], expr=e[0], pose=e[1], props=e[2], talk=talk)
@@ -50,7 +51,8 @@ def ch(who, e, talk): return dict(who=W[who], expr=e[0], pose=e[1], props=e[2], 
 def entry(i, r):
     day, hr = r[0].split(); t = r[1]; sl, en, tag, who = S[t]; di = [DI[c] for c in r[2]]; svc = sl.split(' • ')[0]
     name = f'{day}_{int(hr):02d}00_{t}'
-    spec = dict(style='2d', service_line=sl, scenes=[
+    a, re, b = PROPS.get(r[0], ('', '', ''))
+    spec = dict(style='2d', props=dict(a=a, react=re, b=b), look=[(i * 5 + 1) % 6 if r[4][0] == 'm' else i % 4, (i * 5 + 3) % 6 if r[4][1] == 'm' else (i + 2) % 4], burst=i, service_line=sl, scenes=[
         dict(dialect=di[0] + ' സ്റ്റൈൽ', hook=[r[5], r[6]], say=r[7]), dict(dialect=di[1] + ' സ്റ്റൈൽ', hook=[r[8], r[9]], say=r[10]),
         dict(dialect=di[2] + ' സ്റ്റൈൽ', hook=[r[11]], say=r[12])],
         a=dict(bg=BG[r[3]][0], chars=[ch(r[4][0], A1[i % 5], True), ch(r[4][1], A2[(i + i // 5) % 5], False)]),
@@ -64,23 +66,23 @@ def entry(i, r):
           f'#Achadisala #Parippally #{en.title().replace(" ", "").replace("-", "")}')
     com = [f'{who} ഒരു കൂട്ടുകാരൻ നിങ്ങൾക്കും ഇല്ലേ? ഇവിടെ tag ചെയ്യൂ 😂👇', f'{di[0]}, {di[1]}, {di[2]}... ഏത് സ്ലാങ്ങാ കൂടുതൽ ഇഷ്ടപ്പെട്ടത്? പറയൂ 😄👇',
            'ഇത് വായിച്ചപ്പോ ആരെയാ ഓർമ്മ വന്നത്? ആളെ tag ചെയ്യൂ 😂👇'][i % 3]
-    e = dict(date=day, hour=int(hr), slot=f'time_{int(hr):02d}00', topic=t, service=svc, service_en=en, video=RAW + f'out/{name}.mp4', cover=RAW + f'out/{name}_cover.jpg',
+    e = dict(date=day, hour=int(hr), slot=f'time_{int(hr):02d}00', topic=t, service=svc, service_en=en, video=RAW + f'hook/{name}.mp4', cover=RAW + f'hook/{name}_cover.jpg',
              instagram_caption=cap, instagram_comment=com, facebook_description=fb)
     return name, spec, e
 
 def render(name, spec):
-    out = f'{H}/out/{name}.mp4'
+    out = f'{H}/hook/{name}.mp4'
     if os.path.exists(out): return
-    d = f'/tmp/tt/{name}'; os.makedirs(d, exist_ok=True); os.makedirs(H + '/out', exist_ok=True)
+    d = f'/tmp/hk/{name}'; os.makedirs(d, exist_ok=True); os.makedirs(H + '/hook', exist_ok=True)
     json.dump(spec, open(d + '/spec.json', 'w'), ensure_ascii=False)
     subprocess.run(['python3', ENG, d, d + '/o.mp4'], check=True, stdout=subprocess.DEVNULL)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '1.0', '-i', d + '/o.mp4', '-frames:v', '1', '-q:v', '4', out[:-4] + '_cover.jpg'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '1.2', '-i', d + '/o.mp4', '-frames:v', '1', '-q:v', '4', out[:-4] + '_cover.jpg'], check=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', d + '/o.mp4', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
                     '-movflags', '+faststart', out], check=True)
     print(name, os.path.getsize(out) // 1024, 'KB', flush=True)
 
 if __name__ == '__main__':
-    es = [entry(i, r) for i, r in enumerate(rows)]
+    es = [x for x in (entry(i, r) for i, r in enumerate(rows)) if x[2]['date'] >= '2026-12-25']   # 24 Dec used the older look (out/)
     json.dump([e for _, _, e in es], open(H + '/manifest.json', 'w'), ensure_ascii=False, indent=1)
     pre = sys.argv[1].replace(' ', '_') if len(sys.argv) > 1 else ''
     with ThreadPoolExecutor(4) as x: list(x.map(lambda e: render(e[0], e[1]), [e for e in es if e[0].startswith(pre)]))
