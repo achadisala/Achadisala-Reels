@@ -10,6 +10,12 @@ Usage: python3 funny_reel.py <workdir> <out.mp4>
   ],
   "service_line": "ഫ്ലെക്സ് ബോർഡ് • LED ബോർഡ് • ബാനർ"
 }
+No voice: leave out c0-c2.mp3; the lines then show as subtitles at reading speed, with music only.
+2D cartoon (no a.png/b.png needed): add to spec.json "style": "2d", "a": SCENE, "b": SCENE, where SCENE =
+  {"bg": <engine/reel.py bg() name>, "chars": [{"who": "man|woman", "expr": "happy|sad|worried|shock|angry|idea",
+   "pose": "down|head|wave|up|point|idea|hips", "props": ["sweat"|"bulb"|"cloud"|"sparkle"], "talk": true}]}  (1 or 2 chars, left to right)
+Background pairs problem -> solution: night_shop/glow_shop, street_dark/street_glow, inside_dim/inside_lit, studio_dull/studio_lit,
+build_dull/build_done, play_dull/play_lit, room/home, campus/shop.
 Scene 1 = problem (still A), scene 2 = twist/solution (still B), scene 3 = Achadisala end card (logo, service, place, WhatsApp, 5% offer).
 """
 import json, math, os, subprocess, sys, wave
@@ -35,13 +41,18 @@ def dur(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).strip())
 
 # ---- audio: trim leading/trailing silence, speed up so the whole thing lands near 10-11 s
-for i in range(3):
+VOICE = all(os.path.exists(f'{D}/c{i}.mp3') for i in range(3))
+if not VOICE:                                                       # silent lines, long enough to read (16 letters a second)
+    for i in range(3):
+        n = max((3.2, 3.2, 3.9)[i], len(SC[i]['say']) / 16)
+        sh('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', f'{n:.2f}', f'{D}/t{i}.wav')
+for i in range(3 if VOICE else 0):
     sh('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/c{i}.mp3', '-af',
        'silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse',
        '-ar', '44100', '-ac', '2', f'{D}/t{i}.wav')
 raw = [dur(f'{D}/t{i}.wav') for i in range(3)]
 GAP = 0.1
-tempo = max(1.0, min(1.3, sum(raw) / (10.3 - 0.15 - 2 * GAP)))
+tempo = max(1.0, min(1.3, sum(raw) / (10.3 - 0.15 - 2 * GAP))) if VOICE else 1.0
 lens = []
 for i in range(3):
     sh('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/t{i}.wav', '-af', f'atempo={tempo:.3f},afade=t=in:d=0.03',
@@ -52,7 +63,7 @@ starts.append(starts[0] + lens[0] + GAP)
 starts.append(starts[1] + lens[1] + GAP)
 T1, T2 = starts[1] - 0.06, starts[2] - 0.05
 END = round(starts[2] + lens[2] + 0.45, 2)
-print(f'TEMPO={tempo:.2f} DURATION={END}')
+print(f'TEMPO={tempo:.2f} DURATION={END} VOICE={int(VOICE)}')
 
 # ---- graphics helpers
 _f = {}
@@ -107,7 +118,30 @@ def chunks(text, start, end, maxc=30):
         out.append((t, t + d_, label(p, 62, GOLD, (0, 0, 0, 175), pad=(34, 16), stroke=2))); t += d_
     return out
 
-A, B = fit(Image.open(f'{D}/a.png')), fit(Image.open(f'{D}/b.png'))
+def stack(text, start, end):
+    """No voice: the whole line stays on screen as 2-3 stacked rows, so it can be read."""
+    rows = [im for _, _, im in chunks(text, 0, 1)]
+    L = Image.new('RGBA', (W, 98 * (len(rows) - 1) + max(r_.height for r_ in rows)), (0, 0, 0, 0))
+    for k, r_ in enumerate(rows): L.alpha_composite(r_, ((W - r_.width) // 2, 98 * k))
+    return [(start, end, L)]
+
+TWO_D = spec.get('style') == '2d'
+if TWO_D:
+    sys.path.insert(0, os.path.join(HERE, '..', '..', 'engine'))
+    import cartoon, reel
+    cartoon.CW = 580                                                # room for a raised right hand (body stays centred on x=250)
+    BG = {k: reel.bg(spec[k]['bg']).convert('RGBA').resize((W, H)) for k in 'ab'}
+    COUNTER = cartoon.counter(W)
+    def toon(k, lt):
+        """2D scene k at lt seconds: background, the animated characters, shop counter in front."""
+        im = BG[k].copy(); cs = spec[k]['chars']
+        for j, c in enumerate(cs):
+            ch = cartoon.draw(c['who'], c.get('expr', 'happy'), c.get('pose', 'down'), lt + j * 0.7, bool(c.get('talk')), tuple(c.get('props', ())))
+            im.alpha_composite(ch, (int(W * (j + 1) / (len(cs) + 1) + (0 if len(cs) == 1 else (-70, 70)[j]) - 250), 1450 - ch.height))
+        im.alpha_composite(COUNTER, (0, 1400)); return im
+    A, B = toon('a', 0.5), toon('b', 0.5)
+else:
+    A, B = fit(Image.open(f'{D}/a.png')), fit(Image.open(f'{D}/b.png'))
 logo = Image.open(LOGO).convert('RGBA')
 def logo_plate(w, padx, pady, rad, alpha):
     lg = logo.resize((w, int(logo.height * w / logo.width)), Image.LANCZOS)
@@ -122,7 +156,7 @@ def scene_set(i, t0, t1):
     return dict(chip=label(s['dialect'], 44, DARK, GOLD, pad=(30, 14)),
                 hook=label(hk[0], 78, WHITE, RED + (255,), outline=WHITE),
                 hook2=label(hk[1], 78, DARK, (GOLD if i else WHITE) + (255,), outline=RED) if hk[1] else None,
-                subs=chunks(s['say'], starts[i], t1))
+                subs=chunks(s['say'], starts[i], t1) if VOICE else stack(s['say'], starts[i], t1))
 S1, S2 = scene_set(0, 0, T1), scene_set(1, T1, T2)
 S3 = dict(chip=label(SC[2]['dialect'], 44, DARK, GOLD, pad=(30, 14)),
           l1=label(SC[2]['hook'][0], 86, GOLD, stroke=3, pad=(10, 10)),
@@ -138,17 +172,17 @@ def kb(img, t, t0, t1, z0, z1, cx=0.5, cy=0.45):
     return img.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR)
 
 def frame(t):
-    if t < T1: fr = kb(A, t, 0, T1, 1.0, 1.10); S = S1; ts = 0
-    elif t < T2: fr = kb(B, t, T1, T2, 1.04, 1.14, 0.55); S = S2; ts = T1
+    if t < T1: fr = kb(toon('a', t) if TWO_D else A, t, 0, T1, 1.0, 1.10); S = S1; ts = 0
+    elif t < T2: fr = kb(toon('b', t - T1) if TWO_D else B, t, T1, T2, 1.04, 1.14, 0.55); S = S2; ts = T1
     else: fr = endbg.copy(); S = S3; ts = T2
     lt = t - ts
     if S is not S3:
         put(fr, plate, W - plate.width / 2 - 30, 70 + plate.height / 2, 1)
         put(fr, S['chip'], 40 + S['chip'].width / 2, 70 + plate.height / 2, lt / 0.3, 'up')
-        put(fr, S['hook'], W / 2, 330, lt / 0.35, 'pop')
-        if S['hook2'] is not None: put(fr, S['hook2'], W / 2, 470, (lt - 0.35) / 0.35, 'pop')
+        put(fr, S['hook'], W / 2, 265 if TWO_D else 330, lt / 0.35, 'pop')
+        if S['hook2'] is not None: put(fr, S['hook2'], W / 2, 405 if TWO_D else 470, (lt - 0.35) / 0.35, 'pop')
         for a, b, im in S['subs']:
-            if a <= t < b: put(fr, im, W / 2, 1450, (t - a) / 0.2, 'up')
+            if a <= t < b: put(fr, im, W / 2, 1580 if TWO_D else 1450, (t - a) / 0.2, 'up')
         if S is S1 and t > T1 * 0.72:
             put(fr, QQ, W / 2, 900 + 12 * math.sin(t * 9), (t - T1 * 0.72) / 0.25, 'pop')
     else:
@@ -182,7 +216,7 @@ d = [int(x * 1000) for x in starts]
 sh('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/video.mp4', '-i', f'{D}/l0.wav', '-i', f'{D}/l1.wav', '-i', f'{D}/l2.wav',
    '-i', f'{D}/bed.wav', '-filter_complex',
    f'[1]adelay={d[0]}|{d[0]}[a0];[2]adelay={d[1]}|{d[1]}[a1];[3]adelay={d[2]}|{d[2]}[a2];'
-   '[a0][a1][a2]amix=inputs=3:normalize=0,volume=1.6[v];[4]volume=0.45[b];'
+   f'[a0][a1][a2]amix=inputs=3:normalize=0,volume=1.6[v];[4]volume={0.45 if VOICE else 1.0}[b];'
    '[v][b]amix=inputs=2:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5[a]',
    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-t', str(END),
    '-movflags', '+faststart', OUT)

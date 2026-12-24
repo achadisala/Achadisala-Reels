@@ -12,6 +12,27 @@ def font(s):
     return _fc[s]
 def bg(kind):
     if kind=='shop': return cartoon.shop_bg(W,H)
+    if kind=='room': return cartoon.room_bg(W,H)
+    if kind=='campus': return cartoon.campus_bg(W,H)
+    if kind=='pop': return cartoon.pop_bg(W,H)
+    if kind=='dubai': return cartoon.dubai_bg(W,H)
+    if kind=='home': return cartoon.home_bg(W,H)
+    if kind=='build_dull': return cartoon.building_bg(W,H)
+    if kind=='build_done': return cartoon.building_bg(W,H,True)
+    if kind=='street_dark': return cartoon.street_bg(W,H)
+    if kind=='street_glow': return cartoon.street_bg(W,H,True)
+    if kind=='inside_dim': return cartoon.inside_bg(W,H)
+    if kind=='inside_lit': return cartoon.inside_bg(W,H,True)
+    if kind=='play_dull': return cartoon.playground_bg(W,H)
+    if kind=='play_lit': return cartoon.playground_bg(W,H,True)
+    if kind=='studio_dull': return cartoon.studio_bg(W,H)
+    if kind=='studio_lit': return cartoon.studio_bg(W,H,True)
+    if kind=='pop_blue': return cartoon.pop_bg(W,H,(30,100,230),(110,220,255))
+    if kind=='pop_violet': return cartoon.pop_bg(W,H,(120,50,200),(255,90,160))
+    if kind=='pop_teal': return cartoon.pop_bg(W,H,(20,150,170),(110,60,200))
+    if kind=='pop_green': return cartoon.pop_bg(W,H,(250,170,30),(30,160,120))
+    if kind=='night_shop': return cartoon.night_shop_bg(W,H)
+    if kind=='glow_shop': return cartoon.night_shop_bg(W,H,lit=True)
     y,x=np.mgrid[0:H,0:W]; d=np.sqrt(((x-W/2)/W)**2+((y-H*0.42)/H)**2)
     if kind=='red': a,b=np.array(RED2),np.array((120,22,18))
     else: a,b=np.array((250,244,234)),np.array((232,220,204))
@@ -55,6 +76,7 @@ def element(e):
     if k=='clip': return clip_frames(e['clip'])
     if k=='char': return lambda t,e=e: cartoon.draw(e['who'],e.get('expr','happy'),e.get('pose','down'),t,(e.get('talk_from',0)<=t<=e.get('talk_to',0)),tuple(e.get('props',())))
     if k=='counter': return cartoon.counter(W)
+    if k=='marquee': return lambda t,e=e: cartoon.marquee(e['text'],max(0,t),e.get('w',900),e.get('h',190),e.get('speed',260))
     if k=='bubble':
         lines=[text_layer(x,e.get('size',66),DARK,shadow=False) for x in e['lines']]
         bw=max(l.width for l in lines)+40; bh=sum(l.height for l in lines)+40
@@ -78,16 +100,26 @@ def element(e):
     pill=None
     if e.get('pill')=='outline': pill=(WHITE+(255,),RED+(255,))
     if e.get('pill')=='gold': pill=(GOLD+(255,),None)
+    if e.get('pill')=='band': pill=((20,14,12,175),None)
     return text_layer(e['text'],e.get('size',80),col,shadow=e.get('shadow',True),pill=pill)
 def render(spec,out):
     tmp=out+'.frames.mp4'
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18',tmp],stdin=subprocess.PIPE)
     total=0
-    for sc in spec['scenes']:
-        base=bg(sc.get('bg','cream')).convert('RGBA'); els=[(e,element(e)) for e in sc['elements']]
+    for si,sc in enumerate(spec['scenes']):
+        kb=None
+        if sc.get('img'):  # 3D still with a slow Ken Burns zoom (z0 -> z1), cover-cropped to 9:16
+            src=Image.open(sc['img']).convert('RGB'); s0=max(W/src.width,H/src.height)*1.0
+            src=src.resize((int(src.width*s0*1.15)+2,int(src.height*s0*1.15)+2),Image.LANCZOS); kb=(src,sc.get('z0',1.0),sc.get('z1',1.08))
+        base=None if kb else bg(sc.get('bg','cream')).convert('RGBA'); els=[(e,element(e)) for e in sc['elements']]
         n=int(sc['dur']*FPS)
         for i in range(n):
-            t=i/FPS; fr=base.copy()
+            t=i/FPS
+            if kb:
+                src,z0,z1=kb; z=z0+(z1-z0)*i/max(1,n-1); cw,ch=int(W*1.15/z),int(H*1.15/z)
+                cw,ch=min(cw,src.width),min(ch,src.height); x0,y0=(src.width-cw)//2,int((src.height-ch)*sc.get('fy',0.5))
+                fr=src.crop((x0,y0,x0+cw,y0+ch)).resize((W,H),Image.BILINEAR).convert('RGBA')
+            else: fr=base.copy()
             for e,im in els:
                 st=e.get('at',0)
                 if isinstance(im,list): im=im[min(len(im)-1,max(0,int((t-st)*FPS)))]
@@ -109,7 +141,8 @@ def render(spec,out):
                     im2=im2.copy(); al=im2.split()[3].point(lambda v,a=a:int(v*a)); im2.putalpha(al)
                 fr.alpha_composite(im2,(int(x),int(y)))
             # scene fade in/out
-            fa=min(1,i/6,(n-1-i)/6) if sc.get('fade',True) else 1
+            # never fade in the very first scene: Instagram's default cover is frame 0, so it must show the hook
+            fa=(min(1,(n-1-i)/6) if si==0 else min(1,i/6,(n-1-i)/6)) if sc.get('fade',True) else 1
             img=fr.convert('RGB')
             if fa<1: img=Image.blend(Image.new('RGB',(W,H),(0,0,0) if sc.get('bg')=='red' else (255,255,255)),img,max(0,fa)*0.6+0.4)
             p.stdin.write(img.tobytes())
