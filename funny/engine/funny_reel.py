@@ -19,7 +19,8 @@ build_dull/build_done, play_dull/play_lit, room/home, campus/shop.
 HOOK OPENING (24 Dec 2026, 65% of viewers left in the first 3 seconds because nothing moved for 4 s): 0-1.5 s is a close-up on a bright
 turning burst with the hook as two huge lines, complete on frame 0, and 3D objects of the joke popping in; then a new shot every ~2 s; short end card.
 Optional spec.json keys: "props": {"a": "🐄 📄 🚌", "react": "🤣", "b": "📒 💯"} (emoji that exist in funny/engine/emoji; always give the objects of THIS joke),
-"look": [n, n] (clothes/hair/skin of the 2 characters, see cartoon.LOOKS), "burst": n (hook colour 0-5). "dialect" may be left out.
+"look": [n, n] (clothes/hair/skin of the 2 characters, see cartoon.LOOKS), "burst": n (hook colour 0-5). 
+NO DIALECT LABEL (Deepu, 25 Dec 2026): never show a box naming the dialect or the word "dialogue". "dialect" is only a note for the voice; it is never drawn.
 Scene 1 = problem (still A), scene 2 = twist/solution (still B), scene 3 = Achadisala end card (logo, service, place, WhatsApp, 5% offer).
 """
 import json, math, os, subprocess, sys, wave
@@ -178,13 +179,11 @@ endbg = ImageEnhance.Brightness(B.filter(ImageFilter.GaussianBlur(18))).enhance(
 
 def scene_set(i, t0, t1):
     s = SC[i]; hk = s['hook'] + [''] * (2 - len(s['hook']))
-    return dict(chip=label(s['dialect'], 44, DARK, GOLD, pad=(30, 14)) if s.get('dialect') else None,
-                hook=label(hk[0], 74, WHITE, RED + (255,), outline=WHITE),
+    return dict(hook=label(hk[0], 74, WHITE, RED + (255,), outline=WHITE),
                 hook2=label(hk[1], 74, DARK, (GOLD if i else WHITE) + (255,), outline=RED) if hk[1] else None,
                 subs=chunks(s['say'], starts[i], t1) if VOICE else stack(s['say'], starts[i], t1))
 S1, S2 = scene_set(0, 0, T1), scene_set(1, T1, T2)
-S3 = dict(chip=label(SC[2]['dialect'], 44, DARK, GOLD, pad=(30, 14)) if SC[2].get('dialect') else None,
-          l1=label(SC[2]['hook'][0], 86, GOLD, stroke=3, pad=(10, 10)),
+S3 = dict(l1=label(SC[2]['hook'][0], 86, GOLD, stroke=3, pad=(10, 10)),
           l2=label(spec['service_line'], 54, WHITE, RED + (255,), outline=GOLD, pad=(34, 18)),
           l3=label('അച്ചടിശാല, പാരിപ്പള്ളി', 70, WHITE, stroke=3, pad=(10, 10)),
           l4=label('WhatsApp: 94464 45151', 60, DARK, WHITE + (255,), pad=(36, 18)),
@@ -241,7 +240,6 @@ def frame(t):
         if t >= HOOK:
             mid = M1 if S is S1 else M2; ps = PA if S is S1 else PB
             put(fr, plate, W - plate.width / 2 - 30, 150, 1)
-            if S['chip'] is not None: put(fr, S['chip'], 40 + S['chip'].width / 2, 150, lt / 0.3, 'up')
             put(fr, S['hook'], W / 2, 300, 1 if S is S1 else lt / 0.25, 'pop')
             if S['hook2'] is not None: put(fr, S['hook2'], W / 2, 425, 1 if S is S1 else (lt - 0.2) / 0.25, 'pop')
             if t < mid:                                             # the object between the two people
@@ -254,7 +252,6 @@ def frame(t):
         for k, (a, b, im) in enumerate(live):                       # above y=1580: Instagram's own caption and buttons cover the rest
             put(fr, im, W / 2, 1400 if VOICE else 1310 + 100 * k, (t - a) / 0.18, 'up')
     else:
-        if S['chip'] is not None: put(fr, S['chip'], W / 2, 210, lt / 0.2, 'up')
         put(fr, S['l1'], W / 2, 350, lt / 0.2, 'pop')
         s = 1 + 0.025 * math.sin(lt * 5)
         put(fr, bigplate.resize((int(bigplate.width * s), int(bigplate.height * s)), Image.LANCZOS), W / 2, 690, (lt - 0.05) / 0.25, 'pop')

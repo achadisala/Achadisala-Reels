@@ -3,7 +3,7 @@ Usage: python3 build.py [slot-prefix]   e.g. "2026-12-24 16"; no argument = ever
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); ENG = H + '/../engine/funny_reel.py'
-RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-iub4tr/funny/timetest/'
+RAW = 'https://raw.githubusercontent.com/achadisala/achadisala-reels/refs/heads/claude/project-thread-xz8xwj/funny/timetest/'
 DI = {'T': 'തിരുവനന്തപുരം', 'R': 'തൃശ്ശൂർ', 'K': 'കോഴിക്കോട്', 'P': 'പാലക്കാട്'}
 BG = dict(night=('night_shop', 'glow_shop'), street=('street_dark', 'street_glow'), inside=('inside_dim', 'inside_lit'), studio=('studio_dull', 'studio_lit'),
           build=('build_dull', 'build_done'), play=('play_dull', 'play_lit'), room=('room', 'home'), campus=('campus', 'shop'))
@@ -70,8 +70,8 @@ def entry(i, r):
     name = f'{day}_{int(hr):02d}00_{t}'
     a, re, b = PROPS.get(r[0], ('', '', ''))
     spec = dict(style='2d', props=dict(a=a, react=re, b=b), look=[(i * 5 + 1) % 6 if r[4][0] == 'm' else i % 4, (i * 5 + 3) % 6 if r[4][1] == 'm' else (i + 2) % 4], burst=i, service_line=sl, scenes=[
-        dict(dialect=di[0] + ' സ്റ്റൈൽ', hook=[r[5], r[6]], say=r[7]), dict(dialect=di[1] + ' സ്റ്റൈൽ', hook=[r[8], r[9]], say=r[10]),
-        dict(dialect=di[2] + ' സ്റ്റൈൽ', hook=[r[11]], say=r[12])],
+        dict(dialect=di[0], hook=[r[5], r[6]], say=r[7]), dict(dialect=di[1], hook=[r[8], r[9]], say=r[10]),
+        dict(dialect=di[2], hook=[r[11]], say=r[12])],
         a=dict(bg=BG[r[3]][0], chars=[ch(r[4][0], A1[i % 5], True), ch(r[4][1], A2[(i + i // 5) % 5], False)]),
         b=dict(bg=BG[r[3]][1], chars=[ch(r[4][0], B1[i % 4], False), ch(r[4][1], B2[(i + i // 4) % 4], True)]))
     foot = '📲 WhatsApp: 94464 45151\n📍 അച്ചടിശാല, പാരിപ്പള്ളി, കൊല്ലം'
@@ -86,14 +86,14 @@ def entry(i, r):
           f'#Achadisala #Parippally #{en.title().replace(" ", "").replace("-", "")}')
     com = [f'{who} ഒരു കൂട്ടുകാരൻ നിങ്ങൾക്കും ഇല്ലേ? ഇവിടെ tag ചെയ്യൂ 😂👇', f'{di[0]}, {di[1]}, {di[2]}... ഏത് സ്ലാങ്ങാ കൂടുതൽ ഇഷ്ടപ്പെട്ടത്? പറയൂ 😄👇',
            'ഇത് വായിച്ചപ്പോ ആരെയാ ഓർമ്മ വന്നത്? ആളെ tag ചെയ്യൂ 😂👇'][i % 3]
-    e = dict(date=day, hour=int(hr), slot=f'time_{int(hr):02d}00', topic=t, service=svc, service_en=en, video=RAW + f'hook/{name}.mp4', cover=RAW + f'hook/{name}_cover.jpg',
+    e = dict(date=day, hour=int(hr), slot=f'time_{int(hr):02d}00', topic=t, service=svc, service_en=en, video=RAW + f'nolabel/{name}.mp4', cover=RAW + f'nolabel/{name}_cover.jpg',
              instagram_caption=cap, instagram_comment=com, facebook_description=fb)
     return name, spec, e
 
 def render(name, spec):
-    out = f'{H}/hook/{name}.mp4'
+    out = f'{H}/nolabel/{name}.mp4'
     if os.path.exists(out): return
-    d = f'/tmp/hk/{name}'; os.makedirs(d, exist_ok=True); os.makedirs(H + '/hook', exist_ok=True)
+    d = f'/tmp/nl/{name}'; os.makedirs(d, exist_ok=True); os.makedirs(H + '/nolabel', exist_ok=True)
     json.dump(spec, open(d + '/spec.json', 'w'), ensure_ascii=False)
     subprocess.run(['python3', ENG, d, d + '/o.mp4'], check=True, stdout=subprocess.DEVNULL)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '1.2', '-i', d + '/o.mp4', '-frames:v', '1', '-q:v', '4', out[:-4] + '_cover.jpg'], check=True)
@@ -106,4 +106,4 @@ if __name__ == '__main__':
     es.sort(key=lambda x: (x[2]['date'], x[2]['hour']))
     json.dump([e for _, _, e in es], open(H + '/manifest.json', 'w'), ensure_ascii=False, indent=1)
     pre = sys.argv[1].replace(' ', '_') if len(sys.argv) > 1 else ''
-    with ThreadPoolExecutor(4) as x: list(x.map(lambda e: render(e[0], e[1]), [e for e in es if e[0].startswith(pre)]))
+    with ThreadPoolExecutor(4) as x: list(x.map(lambda e: render(e[0], e[1]), [e for e in es if e[0].startswith(pre) and e[0] >= os.environ.get("FROM", "")]))
