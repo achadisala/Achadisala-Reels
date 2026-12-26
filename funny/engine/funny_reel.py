@@ -20,6 +20,9 @@ HOOK OPENING (24 Dec 2026, 65% of viewers left in the first 3 seconds because no
 turning burst with the hook as two huge lines, complete on frame 0, and 3D objects of the joke popping in; then a new shot every ~2 s; short end card.
 Optional spec.json keys: "props": {"a": "🐄 📄 🚌", "react": "🤣", "b": "📒 💯"} (emoji that exist in funny/engine/emoji; always give the objects of THIS joke),
 "look": [n, n] (clothes/hair/skin of the 2 characters, see cartoon.LOOKS), "burst": n (hook colour 0-5). 
+NEW PEOPLE AND PLACES (Deepu, 26 Dec 2026): "cast": "new" uses engine/people.py: "who" is a CAST name (student, grandpa, driver, chef, kid, hipster, coach,
+uncle, curlygirl, jasmine, grandma, hijab, office, schoolgirl) and "bg" one scene name for a and b (teashop, backwater, temple, studio, living, classroom,
+market, beach, kitchen, ground, busstop, boutique). Needs: pip install skia-python; apt-get install -y libegl1 libgl1 fonts-smc.
 NO DIALECT LABEL (Deepu, 25 Dec 2026): never show a box naming the dialect or the word "dialogue". "dialect" is only a note for the voice; it is never drawn.
 Scene 1 = problem (still A), scene 2 = twist/solution (still B), scene 3 = Achadisala end card (logo, service, place, WhatsApp, 5% offer).
 """
@@ -153,10 +156,13 @@ if TWO_D:
     sys.path.insert(0, os.path.join(HERE, '..', '..', 'engine'))
     import cartoon, reel
     cartoon.CW = 580                                                # room for a raised right hand (body stays centred on x=250)
-    BG = {k: reel.bg(spec[k]['bg']).convert('RGBA').resize((W, H)) for k in 'ab'}
-    COUNTER = cartoon.counter(W)
+    if spec.get('cast') == 'new':                                   # engine/people.py: "who" = a CAST name, "bg" = a scene name (a = dull, b = bright)
+        import people
+        BG = {k: people.scene(spec[k]['bg'], k == 'b').convert('RGBA') for k in 'ab'}; COUNTER = people.counter(spec['a']['bg']); DRAW = people.person
+    else:
+        BG = {k: reel.bg(spec[k]['bg']).convert('RGBA').resize((W, H)) for k in 'ab'}; COUNTER = cartoon.counter(W); DRAW = cartoon.draw
     from functools import lru_cache
-    _draw = lru_cache(maxsize=8)(cartoon.draw)
+    _draw = lru_cache(maxsize=8)(DRAW)
     def draw15(who, expr, pose, t, *r): return _draw(who, expr, pose, round(t * 15) / 15, *r)   # cartoon 'on twos': 15 poses a second, half the work
     def toon(k, lt):
         """2D scene k at lt seconds: background, the animated characters, shop counter in front."""
