@@ -1,20 +1,19 @@
 {
  "title": "ഫുഡ് പ്രോഡക്ട് ലേബലുകൾ",
  "hook": [
-  "നല്ല അച്ചാർ,",
-  "പക്ഷേ കടയിൽ ആരും എടുക്കുന്നില്ല!"
+  "അച്ചാർ കുപ്പിയിലെ",
+  "പേര് മാഞ്ഞുപോയി!"
  ],
  "problem": [
-  "പേരില്ലാത്ത കുപ്പി,",
-  "കൈയെഴുത്ത് സ്റ്റിക്കർ...",
-  "സൂപ്പർമാർക്കറ്റ് ഷെൽഫിൽ",
-  "ആരും തിരിഞ്ഞുനോക്കുന്നില്ല."
+  "കൈയെഴുത്ത് സ്റ്റിക്കറിൽ എണ്ണ വീണു.",
+  "ഇത് ആരുടെ അച്ചാറാണെന്ന്",
+  "കടയിൽ ആർക്കും അറിയില്ല!"
  ],
  "punch": [
-  "ഇനി ബ്രാൻഡഡ് ലേബൽ!",
-  "ലേബൽ ഡിസൈൻ, ബ്രാൻഡ് പേര്,",
-  "ചേരുവകൾ, പ്രിന്റിംഗ്,",
-  "എല്ലാം ഒരിടത്ത്."
+  "ഇനി പ്രിന്റഡ് ലേബൽ!",
+  "ബ്രാൻഡ് പേര്,",
+  "ചേരുവകൾ, ലോഗോ",
+  "ഡിസൈനും പ്രിന്റിംഗും ഒരിടത്ത്."
  ],
  "cta_title": "ഫുഡ് പ്രോഡക്ട് ലേബലുകൾ",
  "cta_sub": "ലേബൽ ഡിസൈൻ • സ്റ്റിക്കർ പ്രിന്റിംഗ് • ബ്രാൻഡിംഗ്",
@@ -37,5 +36,14 @@
  "character": "home-based pickle maker, woman about 40, saree with a kitchen apron, small business owner",
  "scene_a": "in her home kitchen with rows of plain unlabeled pickle jars with handwritten stickers, looking at the camera worried",
  "scene_b": "happy, holding up pickle jars with colourful branded labels, thumbs up, inside a bright friendly Kerala printing shop",
- "date": "2026-12-17"
+ "date": "2026-12-17",
+ "props": {
+  "a": "🫙 🌶️ ❌",
+  "react": "😱",
+  "b": "🫙 🏷️ ⭐"
+ },
+ "bg_2d": [
+  "night_shop",
+  "glow_shop"
+ ]
 }

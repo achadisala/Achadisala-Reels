@@ -18,11 +18,18 @@ POSES = {  # (left shoulder angle, elbow), (right ...) ; angle 0 = straight down
     'down': ((-12, 6), (12, -6)), 'head': ((-12, 6), (160, 40)), 'wave': ((-12, 6), (150, -30)),
     'up': ((-150, 10), (150, -10)), 'point': ((-12, 6), (95, 10)), 'idea': ((-12, 6), (150, -20)), 'hips': ((-40, 80), (40, -80)),
 }
-def draw(who, expr='happy', pose='down', t=0.0, talk=False, props=()):
+LOOKS = {  # optional outfits so two Reels in a row never show the same person: skin, skin shade, shirt, hair, towel/dupatta
+    'man': [((201,138,96),(170,108,72),(250,248,240),(28,24,24),(232,120,130)), ((176,112,74),(146,88,56),(70,130,220),(28,24,24),None), ((214,156,114),(184,124,86),(245,170,50),(225,225,225),None),
+            ((160,100,66),(130,78,50),(46,160,110),(28,24,24),None), ((205,144,104),(174,114,78),(205,60,70),(74,46,30),None), ((190,128,88),(160,100,66),(150,100,210),(150,150,150),(250,205,70))],
+    'woman': [((201,138,96),(170,108,72),(124,204,196),(30,24,24),(240,150,60)), ((186,122,82),(156,94,62),(225,70,120),(30,24,24),(255,215,90)), ((214,156,114),(184,124,86),(250,190,60),(205,205,205),(200,60,60)),
+              ((168,106,70),(138,82,54),(110,90,210),(30,24,24),(255,150,190))]}
+def draw(who, expr='happy', pose='down', t=0.0, talk=False, props=(), look=0):
+    global SKIN, SKIN_D
+    SKIN, SKIN_D, l_shirt, l_hair, l_cloth = LOOKS[who][look % len(LOOKS[who])]
     im = Image.new('RGBA', (CW*S, CH*S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     bob = 6*math.sin(t*2*math.pi*0.9); hx, hy = 250, 250 + bob          # head centre
     man = who == 'man'
-    shirt = (250, 248, 240) if man else (124, 204, 196)
+    shirt = l_shirt
     wobble = 8*math.sin(t*9) if pose == 'wave' else 0
     (la, le), (ra, re) = POSES.get(pose, POSES['down'])
     # body
@@ -30,23 +37,23 @@ def draw(who, expr='happy', pose='down', t=0.0, talk=False, props=()):
     if man: d.polygon([(x*S, y*S) for x, y in [(150, top+40), (350, top+40), (365, 800), (135, 800)]], fill=(255, 255, 255), outline=OL, width=6*S)
     else: d.polygon([(x*S, y*S) for x, y in [(150, top+40), (350, top+40), (390, 800), (110, 800)]], fill=shirt, outline=OL, width=6*S)
     d.rounded_rectangle([130*S, top*S, 370*S, (top+260)*S], radius=70*S, fill=shirt, outline=OL, width=6*S)
-    if man: _l(d, [(175, top+10), (215, top+120), (205, top+230)], 26, (232, 120, 130))      # towel on shoulder
-    else:
-        _l(d, [(140, top+30), (250, top+110), (360, top+30)], 22, (240, 150, 60))               # dupatta
+    if man and l_cloth: _l(d, [(175, top+10), (215, top+120), (205, top+230)], 26, l_cloth)      # towel on shoulder
+    if not man:
+        _l(d, [(140, top+30), (250, top+110), (360, top+30)], 22, l_cloth)               # dupatta
         for k in range(5): _e(d, 250, top+150+k*22, 4, 4, (255, 255, 255), 0, None)
     _arm(d, 145, top+40, la, le, shirt)
     _arm(d, 355, top+40, ra + wobble, re, shirt)
     # neck + head
     d.rectangle([225*S, (hy+120)*S, 275*S, (top+20)*S], fill=SKIN)
-    if not man: _e(d, 250, hy-40, 175, 175, (30, 24, 24), 0, None)                          # hair behind
+    if not man: _e(d, 250, hy-40, 175, 175, l_hair, 0, None)                          # hair behind
     _e(d, 88, hy+10, 24, 34, SKIN); _e(d, 412, hy+10, 24, 34, SKIN)                           # ears
     _e(d, hx, hy, 165, 158, SKIN)
     if man:
-        d.chord([(hx-168)*S, (hy-175)*S, (hx+168)*S, (hy+90)*S], 180, 360, fill=(28, 24, 24), outline=OL, width=6*S)
-        _e(d, hx-40, hy-118, 50, 16, (90, 86, 86), 0, None)                                   # hair shine
+        d.chord([(hx-168)*S, (hy-175)*S, (hx+168)*S, (hy+90)*S], 180, 360, fill=l_hair, outline=OL, width=6*S)
+        _e(d, hx-40, hy-118, 50, 16, tuple(min(255, c + 60) for c in l_hair), 0, None)                                   # hair shine
     else:
-        _e(d, hx, hy-185, 62, 55, (30, 24, 24))                                               # bun
-        d.chord([(hx-170)*S, (hy-170)*S, (hx+170)*S, (hy+60)*S], 180, 360, fill=(30, 24, 24), outline=OL, width=6*S)
+        _e(d, hx, hy-185, 62, 55, l_hair)                                               # bun
+        d.chord([(hx-170)*S, (hy-170)*S, (hx+170)*S, (hy+60)*S], 180, 360, fill=l_hair, outline=OL, width=6*S)
         _e(d, 86, hy+60, 10, 10, (244, 196, 64), 3); _e(d, 414, hy+60, 10, 10, (244, 196, 64), 3)   # earrings
         _e(d, hx, hy-62, 9, 9, (200, 30, 40), 0, None)                                       # bindi
     # eyes
