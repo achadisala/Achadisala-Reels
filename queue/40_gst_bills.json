@@ -1,20 +1,20 @@
 {
  "title": "ജിഎസ്‌ടി ബില്‍ ബുക്ക്",
  "hook": [
-  "GST ഓഡിറ്റ് വരുന്നു,",
-  "ബില്ലുകള്‍ കൈയെഴുത്തിലോ?"
+  "ബില്ല് മടക്കി തന്നു,",
+  "GST നമ്പറില്ല!"
  ],
  "problem": [
-  "GST നമ്പറില്ലാത്ത ബില്‍,",
+  "കൈയെഴുത്ത് ബില്ല്,",
   "വെട്ടും തിരുത്തും,",
-  "അക്കൗണ്ടന്റിന് ഒന്നും",
-  "വായിക്കാന്‍ പറ്റുന്നില്ല."
+  "വാങ്ങാൻ വന്ന കമ്പനിക്കാർ",
+  "അത് എടുത്തില്ല."
  ],
  "punch": [
   "ഇനി GST ബില്‍ ബുക്ക്!",
   "GSTIN, കടയുടെ പേര്,",
-  "സീരിയല്‍ നമ്പറോടെ,",
-  "ഡ്യൂപ്ലിക്കേറ്റ് കോപ്പിയും."
+  "സീരിയല്‍ നമ്പറോടെ",
+  "ഡ്യൂപ്ലിക്കേറ്റ് കോപ്പിയും ഉണ്ട്."
  ],
  "cta_title": "ജിഎസ്‌ടി ബില്‍ ബുക്ക്",
  "cta_sub": "GSTIN • സീരിയല്‍ നമ്പര്‍ • കാര്‍ബണ്‍ലെസ് കോപ്പി",
@@ -37,5 +37,10 @@
  "character": "hardware shop owner in his forties, blue half-sleeve shirt and mundu, at the counter of his shop in Kollam",
  "scene_a": "behind a cluttered hardware shop counter, a messy handwritten bill pad full of crossings, an auditor's notice beside it, looking at the camera worried",
  "scene_b": "happy, holding a neat printed GST bill book, thumbs up, inside a bright friendly Kerala printing shop",
- "date": "2026-12-20"
+ "date": "2026-12-20",
+ "props": {
+  "a": "🧾 ❌ 😡",
+  "react": "😱",
+  "b": "🧾 ✅"
+ }
 }
