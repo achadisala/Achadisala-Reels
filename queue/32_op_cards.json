@@ -1,23 +1,23 @@
 {
- "title": "ഒപി കാര്‍ഡുകള്‍",
+ "title": "OP കാർഡുകൾ",
  "hook": [
-  "OP നമ്പര്‍ എഴുതിയ",
-  "തുണ്ടുകടലാസ് പോയോ?"
+  "OP ചീട്ട് മഴയിൽ",
+  "കുതിർന്നുപോയി!"
  ],
  "problem": [
-  "കൈകൊണ്ടെഴുതിയ ചീട്ട്,",
-  "രോഗി അത് കളഞ്ഞു,",
-  "അടുത്ത വിസിറ്റിന്",
-  "വിവരം ഒന്നുമില്ല."
+  "കൈകൊണ്ടെഴുതിയ",
+  "OP ചീട്ട് നനഞ്ഞു,",
+  "നമ്പറും തീയതിയും",
+  "മാഞ്ഞുപോയി!"
  ],
  "punch": [
-  "ഇനി നിങ്ങളുടെ OP കാര്‍ഡ്!",
-  "ക്ലിനിക്കിന്റെ പേരും ലോഗോയും,",
-  "OP നമ്പര്‍, വിസിറ്റ് തീയതി കോളം,",
-  "പ്രിന്റ് ചെയ്ത് റെഡി."
+  "ഇനി പ്രിന്റ് ചെയ്ത",
+  "OP കാർഡ്!",
+  "",
+  "ക്ലിനിക്കിന്റെ പേരും ലോഗോയും തീയതി കോളവും വേണോ?"
  ],
- "cta_title": "ഒപി കാര്‍ഡുകള്‍",
- "cta_sub": "ക്ലിനിക്ക് • ഡെന്റല്‍ • ഹോസ്പിറ്റല്‍",
+ "cta_title": "OP കാർഡുകൾ",
+ "cta_sub": "ക്ലിനിക്ക് • ഡെന്റൽ • ഹോസ്പിറ്റൽ",
  "chips": [
   "ക്ലിനിക്ക്",
   "ഡെന്റല്‍",
@@ -37,5 +37,14 @@
  "character": "young clinic receptionist woman in her 20s, light blue churidar with a dupatta, ID tag, hair in a plait",
  "scene_a": "at a small Kerala clinic reception counter with a queue of patients waving lost scraps of paper, looking at the camera worried",
  "scene_b": "happy, holding a fan of neat printed OP cards with a clinic logo, thumbs up, inside a bright friendly Kerala printing shop",
- "date": "2026-12-19"
+ "date": "2026-12-30",
+ "props": {
+  "a": "☔ 📄 💦",
+  "react": "😭",
+  "b": "🪪 ✅"
+ },
+ "bg_2d": [
+  "room",
+  "home"
+ ]
 }
