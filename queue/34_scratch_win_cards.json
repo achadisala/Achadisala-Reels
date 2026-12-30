@@ -1,0 +1,53 @@
+{
+ "title": "സ്ക്രാച്ച് & വിൻ കാർഡ്",
+ "hook": [
+  "ഓഫർ നോട്ടീസ്",
+  "പശു തിന്നു!"
+ ],
+ "problem": [
+  "ന്യൂ ഇയർ സെയിൽ അടുത്തു,",
+  "ഓഫർ",
+  "ആരും അറിഞ്ഞില്ല!"
+ ],
+ "punch": [
+  "സ്ക്രാച്ച് & വിൻ!",
+  "ഓഫർ ഇനി",
+  "കൈയിൽ കൊടുക്കാം",
+  "കൗതുകം കസ്റ്റമറുടെ കൈയിൽ!"
+ ],
+ "cta_title": "സ്ക്രാച്ച് & വിൻ കാർഡ്",
+ "cta_sub": "തുണിക്കട • ജ്വല്ലറി • സൂപ്പർമാർക്കറ്റ്",
+ "chips": [
+  "ടെക്സ്റ്റൈല്‍സ്",
+  "ജ്വല്ലറി",
+  "സൂപ്പര്‍മാര്‍ക്കറ്റ്"
+ ],
+ "share": "കട നടത്തുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ",
+ "vo": [
+  "ഓഫര്‍ വെച്ചിട്ടും കടയില്‍ തിരക്കില്ലേ?",
+  "ബോര്‍ഡില്‍ എഴുതിയ ഓഫര്‍ ആരും ശ്രദ്ധിച്ചില്ല, ഫെസ്റ്റിവല്‍ സീസണ്‍ വെറുതെ പോയി.",
+  "വേണ്ട! അച്ചടിശാലയില്‍ നിങ്ങളുടെ കടയുടെ പേരുള്ള സ്ക്രാച്ച് ആന്‍ഡ് വിന്‍ കാര്‍ഡുകള്‍ റെഡി!",
+  "ഈ വീഡിയോ കട നടത്തുന്ന കൂട്ടുകാരന് ഷെയര്‍ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താല്‍ അഞ്ച് ശതമാനം ഓഫ്!",
+  "സ്ക്രാച്ച് ആന്‍ഡ് വിന്‍ കാര്‍ഡുകള്‍, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
+ ],
+ "caption": "ഓഫർ നോട്ടീസ് പശു തിന്നു! 🐄 ന്യൂ ഇയർ സെയിൽ ആരും അറിഞ്ഞില്ല 😭\n\nമതിലിൽ ഒട്ടിച്ച ഓഫർ ആരും ഓർക്കില്ല. പക്ഷേ കൈയിൽ കിട്ടിയ സ്ക്രാച്ച് കാർഡ് ചുരണ്ടി നോക്കാതെ ആരും പോകില്ല!\nനിങ്ങളുടെ കടയുടെ പേരുള്ള സ്ക്രാച്ച് & വിൻ കാർഡുകൾ (scratch and win cards) അച്ചടിശാലയിൽ പ്രിന്റ് ചെയ്യാം ✅\nScratch & win card printing for shops in Parippally, Kollam, Kerala.\n👉 കട നടത്തുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ!",
+ "keywords": "scratch card printing Kollam | scratch and win cards Parippally | printing press Parippally | സ്ക്രാച്ച് കാർഡ് പ്രിന്റിംഗ് | shop offer coupons Kerala",
+ "tags": "#scratchcards #shopoffers",
+ "character": "young woman textile shop owner in her 30s, bright green churidar with dupatta, hair in a braid, small gold earrings",
+ "scene_a": "inside a quiet small Kerala textile shop with folded saris on shelves, a handwritten offer board nobody looks at, looking at the camera worried",
+ "scene_b": "happy, holding a stack of colourful printed scratch and win cards with one coin-scratched, thumbs up, inside a bright friendly Kerala printing shop",
+ "date": "2026-12-30",
+ "props": {
+  "a": "🐄 📄 😱",
+  "react": "😭",
+  "b": "🎟️ 🎉"
+ },
+ "who": [
+  "woman",
+  "man"
+ ],
+ "bg_2d": [
+  "inside_dim",
+  "inside_lit"
+ ]
+}
