@@ -1,20 +1,19 @@
 {
  "title": "വയറോ ബൈൻഡിംഗ്",
  "hook": [
-  "മീറ്റിംഗിന് 20 കോപ്പി റിപ്പോർട്ട്,",
-  "സ്റ്റാപ്ലർ അടിച്ച് കൊടുക്കണോ?"
+  "20 റിപ്പോർട്ടും",
+  "പിൻ ഇളകി പറന്നു!"
  ],
  "problem": [
-  "സ്റ്റാപ്ലർ പിൻ ഇളകുന്നു,",
-  "പേജ് മറിക്കാൻ പാട്,",
-  "കാണാനും ഭംഗിയില്ല,",
-  "ക്ലയന്റ് മുന്നിൽ നാണക്കേട്!"
+  "മീറ്റിംഗ് തുടങ്ങാൻ 5 മിനിറ്റ്,",
+  "സ്റ്റാപ്ലർ പിൻ ഇളകി,",
+  "പേജെല്ലാം താഴെ!"
  ],
  "punch": [
   "ഇനി വയറോ ബൈൻഡിംഗ്!",
   "360°",
   "മറിക്കാം!",
-  "മെറ്റൽ വയർ, ക്ലിയർ കവർ, ഓഫീസ് ലുക്ക്."
+  "മെറ്റൽ വയർ, ക്ലിയർ കവർ, നീറ്റ് ലുക്ക്."
  ],
  "cta_title": "വയറോ ബൈൻഡിംഗ്",
  "cta_sub": "റിപ്പോർട്ട് • ഡയറി • കലണ്ടർ • മെനു",
@@ -37,5 +36,14 @@
  "character": "office manager woman, about 38, cotton saree, rimless glasses, ID lanyard, hair in a bun",
  "scene_a": "in a small Kerala office, a stack of 20 stapled reports with pins coming loose and pages bent, she looks at the camera worried before a meeting",
  "scene_b": "happy, holding a neat wire-O bound report with a clear cover, flipping it fully open 360 degrees, next to a wiro binding machine inside a bright Kerala printing shop",
- "date": "2026-12-21"
+ "date": "2026-12-31",
+ "props": {
+  "a": "📄 💨 ⏰",
+  "react": "😱",
+  "b": "📒 ✨"
+ },
+ "bg_2d": [
+  "inside_dim",
+  "inside_lit"
+ ]
 }
