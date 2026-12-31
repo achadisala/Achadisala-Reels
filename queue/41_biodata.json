@@ -1,20 +1,18 @@
 {
  "title": "ബയോഡേറ്റ / Resume",
  "hook": [
-  "50 ജോലിക്ക് അപേക്ഷിച്ചു,",
-  "ഒരു കോള്‍ പോലും വന്നില്ലേ?"
+  "ഇന്റർവ്യൂ 10 മണിക്ക്,",
+  "ബയോഡേറ്റയിൽ ചായ!"
  ],
  "problem": [
-  "പഴയ ഫോര്‍മാറ്റ് ബയോഡേറ്റ,",
-  "അക്ഷരത്തെറ്റുകള്‍,",
-  "ഫോട്ടോ ഇല്ല,",
-  "HR ഒന്ന് നോക്കുന്നു പോലുമില്ല."
+  "ആകെയുള്ള ഒരു കോപ്പി",
+  "ചായയിൽ കുളിച്ചു! ഇനി എന്ത് ചെയ്യും?"
  ],
  "punch": [
   "ഇനി പുതിയ ബയോഡേറ്റ!",
-  "വൃത്തിയുള്ള ഡിസൈന്‍,",
-  "ഫോട്ടോയോടെ, PDF ആയും",
-  "പ്രിന്റ് കോപ്പിയായും."
+  "വൃത്തിയുള്ള ഡിസൈൻ,",
+  "ഫോട്ടോയോടെ",
+  "PDF ആയും പ്രിന്റായും!"
  ],
  "cta_title": "ബയോഡേറ്റ / Resume",
  "cta_sub": "ഡിസൈന്‍ • ടൈപ്പിംഗ് • PDF • പ്രിന്റ്",
@@ -31,11 +29,20 @@
   "ഈ വീഡിയോ ജോലി നോക്കുന്ന കൂട്ടുകാരന് ഷെയര്‍ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താല്‍ അഞ്ച് ശതമാനം ഓഫ്!",
   "ബയോഡേറ്റ, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
  ],
- "caption": "50 ജോലിക്ക് അപേക്ഷിച്ചു, ഒരു കോള്‍ പോലും വന്നില്ലേ? 😟 പഴയ ഫോര്‍മാറ്റ് ബയോഡേറ്റ, അക്ഷരത്തെറ്റുകള്‍, ഫോട്ടോ ഇല്ല.\nഅച്ചടിശാലയില്‍ വൃത്തിയുള്ള പുതിയ ബയോഡേറ്റ / Resume ഡിസൈന്‍ ചെയ്ത്, PDF ആയും പ്രിന്റ് കോപ്പിയായും തയ്യാറാക്കാം ✅\n👉 ജോലി നോക്കുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ!",
- "keywords": "Biodata and resume (CV) design and printing in Parippally, Kollam | Job and Gulf job CV typing, PDF and print | ബയോഡേറ്റ പാരിപ്പള്ളി",
+ "caption": "ഇന്റർവ്യൂ 10 മണിക്ക്, ബയോഡേറ്റയിൽ ചായ വീണു! ☕😱 Biodata / Resume\nആകെ ഉണ്ടായിരുന്ന ഒരു കോപ്പി. അതും പഴയ ഫോർമാറ്റ്, ഫോട്ടോയുമില്ല.\nപാരിപ്പള്ളിയിലെ അച്ചടിശാലയിൽ ഫോട്ടോയോടെ വൃത്തിയുള്ള പുതിയ ബയോഡേറ്റ ഡിസൈൻ ചെയ്യാം. PDF ആയും പ്രിന്റ് കോപ്പികളായും ✅\nBiodata, resume and Gulf job CV design & print in Parippally, Kollam.\n👉 ജോലി നോക്കുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ!",
+ "keywords": "biodata printing Kollam | resume design Parippally | Gulf job CV Kerala | printing press Parippally | ബയോഡേറ്റ പാരിപ്പള്ളി",
  "tags": "#biodata #resume",
  "character": "young man in his early twenties, fresh graduate in a light green formal shirt, sitting with a laptop and a pile of rejection emails at home in Kollam",
  "scene_a": "at a small table at home, an old crumpled handwritten biodata with crossings in hand, phone showing no calls, looking at the camera worried",
  "scene_b": "happy, holding a neat new printed biodata with photo, thumbs up, inside a bright friendly Kerala printing shop",
- "date": "2026-12-21"
+ "date": "2026-12-31",
+ "props": {
+  "a": "☕ 📄 💼",
+  "react": "😱",
+  "b": "📄 💯"
+ },
+ "bg_2d": [
+  "inside_dim",
+  "home"
+ ]
 }
