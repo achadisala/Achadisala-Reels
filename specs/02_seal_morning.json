@@ -1,0 +1,278 @@
+{
+ "title": "സീൽ",
+ "scenes": [
+  {
+   "img": "/home/claude/achadisala-reels/reels/img/2026-12-14_morning_a.jpg",
+   "z0": 1.0,
+   "z1": 1.05,
+   "fy": 0.45,
+   "dur": 3.4,
+   "fade": false,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 230,
+     "x": 30,
+     "y": 110,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "text": "നാളെ രാവിലെ ബിൽ കൊടുക്കണം,",
+     "size": 78,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 330,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "text": "സീൽ ഇല്ല!",
+     "size": 104,
+     "color": "gold",
+     "pill": "band",
+     "shadow": false,
+     "y": 490,
+     "at": 0,
+     "anim": "none"
+    }
+   ]
+  },
+  {
+   "img": "/home/claude/achadisala-reels/reels/img/2026-12-14_morning_a.jpg",
+   "z0": 1.05,
+   "z1": 1.12,
+   "fy": 0.45,
+   "dur": 5.77,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 230,
+     "x": 30,
+     "y": 110,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "text": "പുതിയ ബേക്കറി...",
+     "size": 70,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 330,
+     "at": 0.1,
+     "anim": "up"
+    },
+    {
+     "text": "കൈയെഴുത്ത് ബിൽ കണ്ട്",
+     "size": 74,
+     "color": "gold",
+     "pill": "band",
+     "shadow": false,
+     "y": 470,
+     "at": 0.8,
+     "anim": "up"
+    },
+    {
+     "text": "കസ്റ്റമർക്ക് സംശയം!",
+     "size": 70,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 1520,
+     "at": 2.0,
+     "anim": "up"
+    },
+    {
+     "text": "കടയ്ക്ക് വിശ്വാസം വേണ്ടേ?",
+     "size": 90,
+     "color": "gold",
+     "pill": "band",
+     "shadow": false,
+     "y": 1680,
+     "at": 2.8,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "img": "/home/claude/achadisala-reels/reels/img/2026-12-14_morning_b.jpg",
+   "z0": 1.0,
+   "z1": 1.08,
+   "fy": 0.45,
+   "dur": 7.13,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 230,
+     "x": 30,
+     "y": 110,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "text": "ഒരു ടപ്പ്...",
+     "size": 96,
+     "color": "gold",
+     "pill": "band",
+     "shadow": false,
+     "y": 330,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "വിശ്വാസം ഇരട്ടിയാകും!",
+     "size": 92,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 500,
+     "at": 0.9,
+     "anim": "pop"
+    },
+    {
+     "text": "കടയ്ക്കും ഓഫീസിനും സ്കൂളിനും.",
+     "size": 52,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 1700,
+     "at": 2.0,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "img": "/home/claude/achadisala-reels/reels/img/2026-12-14_morning_b.jpg",
+   "z0": 1.08,
+   "z1": 1.14,
+   "fy": 0.45,
+   "dur": 5.95,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 560,
+     "y": 380,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "നേരെ അച്ചടിശാലയിലേക്ക്!",
+     "size": 80,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 1360,
+     "at": 0.4,
+     "anim": "pop"
+    },
+    {
+     "text": "പുതിയ കട തുടങ്ങിയ കൂട്ടുകാരന് Share ചെയ്യൂ",
+     "size": 74,
+     "color": "white",
+     "pill": "band",
+     "shadow": false,
+     "y": 1530,
+     "at": 1.0,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 84,
+     "color": "gold",
+     "pill": "band",
+     "shadow": false,
+     "y": 1700,
+     "at": 1.6,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 9.0,
+   "fade": false,
+   "elements": [
+    {
+     "type": "logo",
+     "w": 200,
+     "x": 860,
+     "y": 90,
+     "at": 0,
+     "anim": "none"
+    },
+    {
+     "text": "സീലുകൾ",
+     "size": 104,
+     "color": "red",
+     "y": 220,
+     "at": 0.1,
+     "anim": "pop"
+    },
+    {
+     "text": "നിങ്ങളുടെ പേരിലും ലോഗോയിലും",
+     "size": 62,
+     "color": "dark",
+     "y": 350,
+     "at": 0.6
+    },
+    {
+     "text": "കമ്പനി സീൽ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 520,
+     "at": 1.1
+    },
+    {
+     "text": "ഓഫീസ് സീൽ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 665,
+     "at": 1.4000000000000001
+    },
+    {
+     "text": "പേര് & അഡ്രസ് സീൽ",
+     "size": 58,
+     "color": "red",
+     "pill": "outline",
+     "shadow": false,
+     "y": 810,
+     "at": 1.7000000000000002
+    },
+    {
+     "type": "box",
+     "title": "അച്ചടിശാല",
+     "sub": "പാരിപ്പള്ളി",
+     "w": 990,
+     "h": 430,
+     "y": 1150,
+     "at": 2.4,
+     "anim": "pop"
+    },
+    {
+     "text": "Follow ചെയ്താൽ 5% OFF",
+     "size": 80,
+     "color": "red",
+     "y": 1500,
+     "at": 3.4,
+     "anim": "pop"
+    },
+    {
+     "text": "94464 45151",
+     "size": 76,
+     "color": "dark",
+     "pill": "gold",
+     "shadow": false,
+     "y": 1720,
+     "at": 4.2,
+     "anim": "pop"
+    }
+   ]
+  }
+ ]
+}
