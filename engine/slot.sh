@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepare the Reel for one slot (morning, noon or evening). REELS ONLY: never posters, image posts or carousels.
+# Prepare the Reel for one slot (morning, noon, evening or night). REELS ONLY: never posters, image posts or carousels.
 # Order (owner's rule, 13 Dec 2026): 1) the oldest not-yet-posted video Deepu uploaded to the Input folder;
 # 2) if there is none (or every one is skipped with SKIP_VIDEO), a freshly auto-made 2D cartoon Reel with Malayalam
 # voice-over on a topic not posted today: big hook text in the first second -> problem -> solution -> Achadisala end card.
@@ -58,7 +58,8 @@ try: tags=[l.split()[0] for l in open(sys.argv[2],encoding='utf-8') if l.strip()
 except OSError: tags=[]
 ment=''
 if tags:
-    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*3+['morning','noon','evening'].index(sys.argv[4]))*4
+    S=['morning','noon','evening','night']
+    k=(datetime.date.fromisoformat(sys.argv[3]).toordinal()*len(S)+(S.index(sys.argv[4]) if sys.argv[4] in S else 0))*4
     ment='\n\n'+' '.join(tags[(k+i)%len(tags)] for i in range(min(4,len(tags))))
 kw=json.load(open(os.path.join('engine','keywords.json'),encoding='utf-8'))
 key=t.get('keywords') or next((v for k,v in kw.items() if k!='_default' and k in sys.argv[1]),kw['_default'])
@@ -92,6 +93,8 @@ if [ -n "$VO_JSON" ]; then
   python3 engine/mix_vo.py --starts $SPEC $VJ
   if python3 engine/mix_vo.py $VJ $OUT ${OUT%.mp4}_vo.mp4 >/dev/null; then mv ${OUT%.mp4}_vo.mp4 $OUT; echo "VOICE_OVER=1"; else echo "VO_FAILED=1"; fi
   FILES="$OUT $VJ"; [ -n "$IMG_A" ] && FILES="$FILES reels/img/${D}_${SLOT}_a.jpg reels/img/${D}_${SLOT}_b.jpg"
+elif [ -z "$IMG_A" ] && [ -f funny/engine/funny_reel.py ]; then   # 2D without voice: the fast hook opening (24 Dec 2026, viewers skipped the still 4 s opening)
+  WK=$(mktemp -d); python3 engine/make_hook_spec.py queue/$TOPIC.json $WK && python3 funny/engine/funny_reel.py $WK $OUT; echo "STYLE=2d_hook"; COVER_AT=${COVER_AT:-1.2}
 else
   mkspec; python3 engine/reel.py $SPEC $OUT
 fi
