@@ -1,0 +1,26 @@
+{
+ "title": "LED സ്ക്രോളിംഗ് ബോർഡ്",
+ "hook": ["കടയിലെ ഓഫർ", "പശു തിന്നു!"],
+ "problem": ["ഓഫർ പേപ്പറിൽ എഴുതി", "കടയ്ക്ക് മുന്നിൽ ഒട്ടിച്ചു.", "പശു വന്നു, തിന്നു, പോയി.", "ഇനി ആര് അറിയും ഓഫർ?"],
+ "punch": ["ഇനി LED ബോർഡ്!", "ഓഫർ", "ഓടി നടക്കും!", "ഇത് പശു തിന്നില്ല, രാത്രിയിലും തെളിയും!"],
+ "cta_title": "LED സ്ക്രോളിംഗ് ബോർഡ്",
+ "cta_sub": "കടയുടെ പേരും ഓഫറും വെളിച്ചത്തിൽ",
+ "chips": ["കടകൾ", "ഹോട്ടലുകൾ", "ബേക്കറികൾ"],
+ "share": "കട നടത്തുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ",
+ "vo": [
+  "അയ്യോ! കടയിലെ ഓഫർ പശു തിന്നു!",
+  "ഓഫർ പേപ്പറിൽ എഴുതി കടയ്ക്ക് മുന്നിൽ ഒട്ടിച്ചു. പശു വന്നു, തിന്നു, പോയി. ഇനി ആര് അറിയും?",
+  "വിഷമിക്കേണ്ട! അച്ചടിശാലയിൽ എൽ ഇ ഡി സ്ക്രോളിംഗ് ബോർഡ് റെഡി. ഓഫർ ഇനി വെളിച്ചത്തിൽ ഓടി നടക്കും!",
+  "ഈ വീഡിയോ കട നടത്തുന്ന കൂട്ടുകാരന് ഷെയർ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താൽ അഞ്ച് ശതമാനം ഓഫ്!",
+  "എൽ ഇ ഡി സ്ക്രോളിംഗ് ബോർഡ്, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
+ ],
+ "caption": "കടയിലെ ഓഫർ പശു തിന്നു! 🐄😂 LED scrolling board (LED സ്ക്രോളിംഗ് ബോർഡ്)\nഓഫർ പേപ്പറിൽ എഴുതി കടയ്ക്ക് മുന്നിൽ ഒട്ടിച്ചു. പശു വന്നു, തിന്നു, പോയി. ഇനി ആളുകൾ ഓഫർ എങ്ങനെ അറിയും?\nഅച്ചടിശാലയിൽ നിങ്ങളുടെ കടയുടെ പേരും ഓഫറും വെളിച്ചത്തിൽ ഓടുന്ന LED സ്ക്രോളിംഗ് ബോർഡ് തയ്യാറാക്കാം ✨\nLED scrolling boards for shops, hotels and bakeries in Parippally, Kollam, Kerala.\n👉 കട നടത്തുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ! നിങ്ങളുടെ ബോർഡിൽ ആദ്യം എന്ത് എഴുതും? കമന്റ് ചെയ്യൂ 👇",
+ "keywords": "LED scrolling board Parippally, Kollam | LED display board for shops | shop name board Kollam | printing press Parippally | LED ബോർഡ് പാരിപ്പള്ളി",
+ "tags": "#ledboard #scrollingboard",
+ "character": "young tea shop owner, man about 30, green shirt, black hair",
+ "scene_a": "outside his small Kerala tea shop, a brown cow chewing a sheet of blank paper pulled from the shop front, he looks at the camera shocked",
+ "scene_b": "happy, beside a glowing LED scrolling display board with abstract light dots, thumbs up, inside a bright friendly Kerala printing shop",
+ "bg_2d": ["night_shop", "glow_shop"],
+ "props": {"a": "🐄 📄 🏪", "react": "😱", "b": "💡 ✨"},
+ "burst": 2, "who": ["man", "woman"], "look": [3, 3]
+}
