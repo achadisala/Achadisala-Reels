@@ -1,0 +1,59 @@
+{
+ "title": "അക്രിലിക് നെയിം ബോർഡ്",
+ "hook": [
+  "പെണ്ണുകാണൽ ടീം",
+  "വീട് മാറിക്കയറി!"
+ ],
+ "problem": [
+  "ഗേറ്റിലെ വീട്ടുപേര് മാഞ്ഞു.",
+  "ചെറുക്കനും കൂട്ടരും",
+  "നേരെ കയറിയത്",
+  "അപ്പുറത്തെ വീട്ടിൽ!"
+ ],
+ "punch": [
+  "ഇനി അക്രിലിക് ബോർഡ്!",
+  "വീട്ടുപേര്",
+  "തിളങ്ങി നിൽക്കും!",
+  "ഇനി വിരുന്നുകാർക്ക് വീട് തെറ്റണ്ട!"
+ ],
+ "cta_title": "അക്രിലിക് നെയിം ബോർഡ്",
+ "cta_sub": "നിങ്ങളുടെ വീടിന്, നിങ്ങളുടെ ഡിസൈനിൽ",
+ "chips": [
+  "വീട്ടുപേര്",
+  "വീട്ടു നമ്പർ",
+  "ഗേറ്റ് ബോർഡ്"
+ ],
+ "share": "വീട് പുതുക്കുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ",
+ "vo": [
+  "അയ്യോ! പെണ്ണുകാണാൻ വന്നവർ വീട് മാറിക്കയറി!",
+  "ഗേറ്റിലെ വീട്ടുപേര് മാഞ്ഞു. ചെറുക്കനും കൂട്ടരും നേരെ കയറിയത് അപ്പുറത്തെ വീട്ടിൽ!",
+  "വിഷമിക്കേണ്ട! അച്ചടിശാലയിൽ നിങ്ങളുടെ വീട്ടുപേര് അക്രിലിക് ബോർഡിൽ റെഡി!",
+  "ഈ വീഡിയോ വീട് പുതുക്കുന്ന കൂട്ടുകാരന് ഷെയർ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താൽ അഞ്ച് ശതമാനം ഓഫ്!",
+  "അക്രിലിക് ഹൗസ് നെയിം ബോർഡ്, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
+ ],
+ "caption": "പെണ്ണുകാണൽ ടീം വീട് മാറിക്കയറി! 😱 ഗേറ്റിൽ അക്രിലിക് ഹൗസ് നെയിം ബോർഡ് ഉണ്ടോ?\nപണ്ട് എഴുതിയ വീട്ടുപേര് മാഞ്ഞുപോയി. ചെറുക്കനും കൂട്ടരും നേരെ കയറിയത് അപ്പുറത്തെ വീട്ടിൽ! 😂\nഅച്ചടിശാലയിൽ നിങ്ങളുടെ വീട്ടുപേര് ഇഷ്ടമുള്ള ഡിസൈനിൽ അക്രിലിക് ബോർഡായി തയ്യാറാക്കാം ✅\nAcrylic house name boards, designed and made in Parippally, Kollam.\n👉 വീട്ടിൽ കല്യാണാലോചന നടക്കുന്ന ആ കൂട്ടുകാരന് Share ചെയ്യൂ!",
+ "keywords": "acrylic house name board Kollam | name plate for home Parippally | printing press Parippally | അക്രിലിക് നെയിം ബോർഡ് | വീട്ടുപേര് ബോർഡ് പാരിപ്പള്ളി",
+ "tags": "#acrylicnameboard #housenameboard",
+ "character": "mother of the bride-to-be in a pink churidar, waiting at her gate",
+ "scene_a": "at the gate of her Kerala house after rain, pointing at a washed-out blank painted name plate, phone at her ear, a delivery rider lost on the road behind, looking at the camera worried",
+ "scene_b": "happy, holding a glossy blank acrylic house name board, thumbs up, inside a bright friendly Kerala printing shop",
+ "date": "2027-01-01",
+ "bg_2d": [
+  "street_dark",
+  "build_done"
+ ],
+ "props": {
+  "a": "🚗 🏠 💍",
+  "react": "😱",
+  "b": "🏡 ✨"
+ },
+ "who": [
+  "woman",
+  "man"
+ ],
+ "look": [
+  1,
+  4
+ ],
+ "burst": 5
+}
