@@ -1,0 +1,50 @@
+{
+ "title": "മെറ്റാലിക് നെയിം ബോർഡ്",
+ "hook": [
+  "വീട്ടുപേര്",
+  "ആട് തിന്നു!"
+ ],
+ "problem": [
+  "കാർഡ്ബോർഡിൽ എഴുതി",
+  "ഗേറ്റിൽ തൂക്കിയതാ!",
+  "രാവിലെ നോക്കുമ്പോൾ",
+  "പകുതി ആടിന്റെ വായിൽ!"
+ ],
+ "punch": [
+  "ഇനി മെറ്റാലിക് ബോർഡ്!",
+  "ബ്രാസിലും",
+  "സ്റ്റീലിലും!",
+  "വീട്ടുപേര് ഇഷ്ടമുള്ള അക്ഷരത്തിൽ!"
+ ],
+ "cta_title": "മെറ്റാലിക് നെയിം ബോർഡ്",
+ "cta_sub": "ബ്രാസ്, സ്റ്റീൽ ഹൗസ് നെയിം ബോർഡുകൾ",
+ "chips": [
+  "ബ്രാസ്",
+  "സ്റ്റീൽ",
+  "വീട്ടുപേര്"
+ ],
+ "share": "വീട് പണിയുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ",
+ "vo": [
+  "വീട്ടുപേര് ആട് തിന്നു!",
+  "കാർഡ്ബോർഡിൽ എഴുതി ഗേറ്റിൽ തൂക്കിയതാ! രാവിലെ നോക്കുമ്പോൾ പകുതി ആടിന്റെ വായിൽ!",
+  "വിഷമിക്കേണ്ട! അച്ചടിശാലയിൽ നിങ്ങളുടെ വീട്ടുപേര് ബ്രാസിലും സ്റ്റീലിലും തയ്യാറാക്കാം!",
+  "ഈ വീഡിയോ വീട് പണിയുന്ന കൂട്ടുകാരന് ഷെയർ ചെയ്യൂ! അച്ചടിശാലയെ Follow ചെയ്താൽ അഞ്ച് ശതമാനം ഓഫ്!",
+  "മെറ്റാലിക് ഹൗസ് നെയിം ബോർഡ്, അച്ചടിശാല, പാരിപ്പള്ളി. WhatsApp ചെയ്യൂ: 9 4 4 6 4... 4 5 1 5 1."
+ ],
+ "caption": "വീട്ടുപേര് ആട് തിന്നു! 🐐😂 മെറ്റാലിക് ഹൗസ് നെയിം ബോർഡ് (house name board) വേണ്ടേ?\nകാർഡ്ബോർഡിൽ എഴുതി ഗേറ്റിൽ തൂക്കിയതാ, രാവിലെ നോക്കുമ്പോൾ പകുതി ആടിന്റെ വായിൽ!\nഅച്ചടിശാലയിൽ നിങ്ങളുടെ വീട്ടുപേര് ബ്രാസിലോ സ്റ്റീലിലോ ഇഷ്ടമുള്ള അക്ഷരത്തിൽ തയ്യാറാക്കാം ✨\nBrass and steel house name boards, designed and made in Parippally, Kollam.\n👉 വീട് പണിയുന്ന കൂട്ടുകാരന് Share ചെയ്യൂ!",
+ "keywords": "metallic house name board Kollam | brass name plate Parippally | steel name board | printing press Parippally | മെറ്റാലിക് നെയിം ബോർഡ് | വീട്ടുപേര് ബോർഡ് പാരിപ്പള്ളി",
+ "tags": "#brassnameplate #housenameboard",
+ "character": "young new-house owner man in his thirties, beard, cream kurta and mundu, in front of his newly built house",
+ "scene_a": "at the gate of his freshly painted new Kerala house decorated for a housewarming, pointing at the empty gate pillar with no name plate, looking at the camera worried",
+ "scene_b": "happy, holding a shining blank brass house name plate, thumbs up, inside a bright friendly Kerala printing shop",
+ "date": "2027-01-02",
+ "bg_2d": [
+  "build_dull",
+  "build_done"
+ ],
+ "props": {
+  "a": "🐐 🏠 😭",
+  "react": "😱",
+  "b": "🏡 ✨"
+ }
+}
